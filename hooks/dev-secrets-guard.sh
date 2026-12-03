@@ -43,6 +43,10 @@ scan_untracked() {
   done
 }
 
+# The added side of a diff on stdin: a removed line carries nothing into the
+# commit, so a change that deletes a secret is not blocked by it.
+added_lines() { sed -n 's/^+//p'; }
+
 # True when the command uses git commit's -a/--all (commits unstaged tracked
 # changes too). Long flags like --amend are ignored.
 commit_all() {
@@ -68,15 +72,15 @@ case "$tool" in
   Bash)
     cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // ""')
     scan=""
-    # git commit: staged content is authoritative; -a/--all also commits
-    # unstaged tracked changes. The command string is scanned too (e.g. a
-    # secret pasted into a -m message).
+    # git commit: the lines staged content adds are authoritative; -a/--all
+    # also commits unstaged tracked changes. The command string is scanned
+    # too (e.g. a secret pasted into a -m message).
     case "$cmd" in
       *"git commit"*)
-        scan="$(git diff --cached 2>/dev/null)
+        scan="$(git diff --cached --no-color 2>/dev/null | added_lines)
 $cmd"
         commit_all "$cmd" && scan="$scan
-$(git diff 2>/dev/null)" ;;
+$(git diff --no-color 2>/dev/null | added_lines)" ;;
     esac
     # git add: scan what would be newly staged (unstaged tracked + untracked
     # files). Independent of the commit arm, so `git add X && git commit` -
@@ -84,7 +88,7 @@ $(git diff 2>/dev/null)" ;;
     case "$cmd" in
       *"git add"*)
         scan="$scan
-$(git diff 2>/dev/null)
+$(git diff --no-color 2>/dev/null | added_lines)
 $(scan_untracked)" ;;
     esac
     [ -n "$scan" ] && printf '%s' "$scan" | has_secret && \
