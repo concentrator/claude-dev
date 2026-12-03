@@ -2,7 +2,7 @@
 # Tests hooks/dev-secrets-guard.sh - the PreToolUse secrets guard. Covers the
 # Write/Edit/NotebookEdit paths, the gitignore-allow and inline-override
 # escapes, the git add / commit scan paths (including the -am and compound
-# add+commit cases), the pattern set, fail-open on malformed input and a
+# add+commit cases, and a deletion, which is allowed), the pattern set, fail-open on malformed input and a
 # missing jq, and fail-closed on a missing pattern library. Fixture secrets
 # are assembled at runtime so no matchable literal lives in this tracked
 # source. Run: bash scripts/test/secrets-guard.test.sh
@@ -83,6 +83,23 @@ gd=$(new_repo); cd "$gd"
 printf 'aws_key=%s\n' "$FAKE_AWS" > leak.sh; git add leak.sh
 j=$(jq -nc '{tool_name:"Bash",tool_input:{command:"git commit -m x"}}')
 [ "$(run "$j")" = deny ] && pass "commit of staged secret denied" || die "commit staged secret not denied"
+cd "$R"; rm -rf "$gd"
+
+# a staged deletion of a committed secret is allowed: only added lines count
+gd=$(new_repo); cd "$gd"
+printf 'aws_key=%s\n' "$FAKE_AWS" > leak.sh; git add leak.sh; git commit -qm leak >/dev/null
+git rm -q leak.sh
+j=$(jq -nc '{tool_name:"Bash",tool_input:{command:"git commit -m x"}}')
+[ "$(run "$j")" = allow ] && pass "commit deleting a secret allowed" || die "deleted secret blocked"
+cd "$R"; rm -rf "$gd"
+
+# commit -am replacing a committed secret with another still denies the new one
+gd=$(new_repo); cd "$gd"
+printf 'aws_key=%s\n' "$FAKE_AWS" > leak.sh; git add leak.sh; git commit -qm leak >/dev/null
+printf 'pat=%s\n' "$FAKE_PAT" > leak.sh
+j=$(jq -nc '{tool_name:"Bash",tool_input:{command:"git commit -am x"}}')
+[ "$(run "$j")" = deny ] && pass "commit -am adding a secret beside a removal denied" \
+  || die "added secret beside a removal missed"
 cd "$R"; rm -rf "$gd"
 
 # commit -am with an unstaged secret in a tracked file (C1)
