@@ -66,13 +66,22 @@ merge commit. Canonical forms:
 
 ```
 gh pr merge <n> --merge
+# GitLab: glab mr merge <iid> --sha <sha> --auto-merge=false --yes
 # GitHub, REST only:
 ~/.claude/scripts/rest-merge.sh <n> <sha>
 ```
 
+In the GitLab form, `--sha` merges only while the source branch's head
+is the commit the CI wait passed. `--auto-merge=false` merges now or
+fails: by default glab schedules the merge while a pipeline is running
+and exits 0, and the CI wait reads the branch's pipeline, not a merge
+request pipeline that may still run. `--yes` skips glab's confirmation
+prompt. glab has no merge-commit flag: the GitLab project's merge method
+decides, so a project declaring this form sets it to "Merge commit".
+
 The pre-flight declares the deny `Bash(gh *--admin*)` beside the
-`gh pr merge` rule (`seat-permissions.md § Bash prefix set`); the REST
-merge carries none.
+`gh pr merge` rule (`seat-permissions.md § Bash prefix set`); the
+GitLab and REST merges carry none.
 
 A project declaring the REST state check declares the REST merge beside
 it, `scripts/rest-merge.sh`, whose header gives its call, output and
@@ -143,8 +152,9 @@ it. Two working patterns:
 
 **The merge, under either pattern.** The declared merge command's rule
 comes from the `Merge:` line, up to its first placeholder as the
-pre-flight derives it: `Bash(gh pr merge:*)` for the `gh` form, the
-script's path for the REST merge. A `Supervisor: AI` runner's merge
+pre-flight derives it: `Bash(gh pr merge:*)` for the `gh` form,
+`Bash(glab mr merge:*)` for the `glab` form, the script's path for the
+REST merge. A `Supervisor: AI` runner's merge
 needs it in a tier the session reads: under `auto` the classifier
 refuses a merge no allow rule matches as "Merge Without Review", even
 after an independent review and green CI. A `gh pr merge` project adds
