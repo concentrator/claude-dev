@@ -1,5 +1,6 @@
-# check-code-size.sh exemptions: one tracked path per line; text after `#` is
-# the reason. Exempts a path from both the file-size and function-size checks.
+# check-code-size.sh exemptions: one tracked path per line, or a directory
+# ending in `/` for every path under it; text after `#` is the reason.
+# Exempts a path from both the file-size and function-size checks.
 # Keep this list short and each entry justified; prefer refactoring to adding.
 
 hooks/dev-branch-guard.sh  # PreToolUse hook registered by path; one file by construction

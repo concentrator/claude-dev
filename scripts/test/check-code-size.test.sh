@@ -52,6 +52,34 @@ run "$d"; fails_at "a function added over the cap fails" "CODE-SIZE: a.sh: funct
 d=$(mkrepo); based "$d"; mkdir -p "$d/hooks"; lines 400 > "$d/hooks/dev-branch-guard.sh"; commit_in "$d" add
 run "$d"; passes "an allowlisted path passes"
 
+# A copy of the check beside its own allowlist, as an installed copy reads one.
+with_allow() {
+  local c; c=$(TMPDIR=$tmproot mktemp -d)
+  cp "$CHECK" "$(dirname "$CHECK")/branch-diff.sh" "$c/"; printf '%s\n' "$@" > "$c/code-size-allow.txt"
+  CHECK_RUN="$c/check-code-size.sh"
+}
+run_allow() { out=$(cd "$1" && bash "$CHECK_RUN" 2>&1); rc=$?; }
+
+with_allow "test/  # suites" "lib/big.js"
+d=$(mkrepo); based "$d"; mkdir -p "$d/test/fixtures" "$d/src/test" "$d/tests" "$d/lib"
+lines 301 > "$d/test/a.js"; lines 301 > "$d/test/fixtures/b.js"; fn f 53 > "$d/test/c.sh"
+lines 301 > "$d/src/a.js"; lines 301 > "$d/src/test/x.js"; lines 301 > "$d/tests/x.js"
+lines 301 > "$d/lib/big.js"; lines 301 > "$d/lib/other.js"; commit_in "$d" add
+run_allow "$d"
+[[ "$out" != *"test/a.js"* && "$out" != *"test/fixtures/b.js"* ]] \
+  && pass "a directory entry exempts the files under it" || die "directory entry not applied: [$out]"
+[[ "$out" != *"test/c.sh"* ]] \
+  && pass "a directory entry exempts its shell functions" || die "function under exempt directory reported: [$out]"
+fails_at "a file outside the exempt directory fails" "CODE-SIZE: src/a.js is 301 lines > 300"
+fails_at "a directory entry is anchored at the root" "CODE-SIZE: src/test/x.js is 301 lines > 300"
+fails_at "a directory entry does not match a longer name" "CODE-SIZE: tests/x.js is 301 lines > 300"
+[[ "$out" != *"lib/big.js"* ]] && pass "an exact entry still exempts its path" || die "exact entry not applied: [$out]"
+fails_at "an exact entry exempts only its path" "CODE-SIZE: lib/other.js is 301 lines > 300"
+
+with_allow "test"
+d=$(mkrepo); based "$d"; mkdir -p "$d/test"; lines 301 > "$d/test/a.js"; commit_in "$d" add
+run_allow "$d"; fails_at "an entry without a trailing / is an exact path" "CODE-SIZE: test/a.js is 301 lines > 300"
+
 d=$(mkrepo trunk); lines 310 > "$d/old.sh"; commit_in "$d" c1
 run "$d"; fails_at "no base: an old file over the cap fails" "CODE-SIZE: old.sh is 310 lines > 300"
 
