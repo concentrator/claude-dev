@@ -197,8 +197,9 @@ for f in check-accretion.test.sh check-batch-tags.test.sh check-plan-text.test.s
 done
 if [ ! -f "$target/scripts/ci/code-size-allow.txt" ]; then
   cat > "$target/scripts/ci/code-size-allow.txt" <<'EOF'
-# check-code-size.sh exemptions: one tracked path per line; text after `#` is
-# the reason. Exempts a path from both the file-size and function-size checks.
+# check-code-size.sh exemptions: one tracked path per line, or a directory
+# ending in `/` for every path under it; text after `#` is the reason.
+# Exempts a path from both the file-size and function-size checks.
 EOF
 fi
 

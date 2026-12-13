@@ -31,7 +31,7 @@ claude-dev/
 │   ├── ci/                       # Tier-1 checks + run-all.sh
 │   │   ├── branch-diff.sh        # a branch's base, added lines and changed paths, sourced by the checks
 │   │   ├── check-*.sh            # the Tier-1 checks, one per file
-│   │   ├── code-size-allow.txt   # check-code-size.sh exemptions, one path per line
+│   │   ├── code-size-allow.txt   # check-code-size.sh exemptions, one path or directory/ per line
 │   │   └── run-all.sh            # the Tier-1 gate: every check, fails if any fails
 │   ├── context-cost.py           # session context cost + attribution
 │   ├── forge-keys.sh             # forge key exchange, the operator's half (sourced by provision-worker.sh)

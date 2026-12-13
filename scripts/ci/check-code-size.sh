@@ -3,7 +3,10 @@
 # Flags code files over 300 lines, and shell functions over 50 lines.
 # Per-path exemptions live in code-size-allow.txt beside this script (one
 # path per line, relative to the repo root; text after `#` is an ignored
-# reason), so an installed copy under .claude/scripts/ci/ reads its own. Function-length is checked for
+# reason), so an installed copy under .claude/scripts/ci/ reads its own. An
+# entry ending in `/` exempts every path under that directory, anchored at
+# the repo root: `test/` covers test/fixtures/a.js, not src/test/a.js or
+# tests/a.js. Function-length is checked for
 # shell only, where control flow uses then/do/fi rather than braces; js and
 # other languages get the file-size check only (a line-based function scan
 # there collides with control-flow braces).
@@ -31,7 +34,9 @@ is_allowed() {
     p="${p%%#*}"                       # drop reason
     p="${p#"${p%%[![:space:]]*}"}"     # ltrim
     p="${p%"${p##*[![:space:]]}"}"     # rtrim
-    [ -n "$p" ] && [ "$p" = "$1" ] && return 0
+    [ -n "$p" ] || continue
+    [ "$p" = "$1" ] && return 0
+    [[ "$p" == */ && "$1" == "$p"* ]] && return 0
   done < "$ALLOW"
   return 1
 }
