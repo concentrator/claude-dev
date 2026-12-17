@@ -281,6 +281,9 @@ jq -e '[.hooks.PreToolUse[]?.hooks[]?.command] | any(. == "~/.claude/hooks/dev-b
 jq -e '[.hooks.SessionStart[]?.hooks[]?.command] | any(. == "~/.claude/hooks/dev-session-brief.sh")' "$H/.claude/settings.json" >/dev/null \
   && pass "global session-brief path is ~/.claude/..." || die "global session-brief path wrong"
 [ ! -e "$H/.claude/MAINTENANCE.md" ] && pass "global install seeds no MAINTENANCE.md" || die "global install wrote MAINTENANCE.md"
+diff -r skills/worker-host "$H/.claude/skills/worker-host" >/dev/null && cmp -s rules/skills.md "$H/.claude/rules/skills.md" \
+  && pass "global install ships the worker-host runbook and the SKILL.md rule" || die "global install missing worker-host or rules/skills.md"
+[ ! -e "$H/.claude/skills/dogfooding" ] && pass "global install ships no dogfooding skill" || die "global install shipped dogfooding"
 rm -rf "$H"
 
 # --- layout declaration (R080-T009): a retired Session: line still installs
