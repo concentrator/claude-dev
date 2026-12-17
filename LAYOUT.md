@@ -67,7 +67,7 @@ claude-dev/
 │   ├── claude-md.md              # CLAUDE.md maintenance rules (shipped)
 │   ├── writing-artifacts.md      # DEV-artifact writing rules (**/*.md; shipped)
 │   ├── code-comments.md          # code-comment rule (code and data files; shipped)
-│   └── skills.md                 # SKILL.md maintenance rules
+│   └── skills.md                 # SKILL.md maintenance rules (global install only)
 ├── agents/                       # the run's seat definitions (skills/dev/run.md § Seats)
 │   ├── code-reviewer.md          # branch-close quality review agent
 │   └── dev-*.md                  # one per dispatched seat
@@ -82,7 +82,7 @@ claude-dev/
     ├── dogfooding/               # dogfood run of the toolset, this repository's own
     │   ├── SKILL.md              #   purpose, triggers, inputs, outputs, companions' order
     │   └── companions/           #   requirements, preparation, brief, monitoring, finishing, pitfalls
-    └── worker-host/              # GCP worker host runbook, this repository's own
+    └── worker-host/              # GCP worker host runbook (global install only)
         ├── SKILL.md              #   the four scripts and where each runs
         └── companions/           #   provisioning order, pitfalls
 ```

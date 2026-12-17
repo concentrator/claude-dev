@@ -12,8 +12,11 @@ below apply on every SKILL.md read or edit.
 ## Frontmatter
 
 - Required: `name` (matches directory), `description`.
-- **Description: ≤12 words.** Start with "Use when/before/after..." - no workflow
-  summary, no "this skill does X".
+- **Description: ≤24 words.** Start with "Use when..." and the trigger, then
+  say what the skill does, in the third person and with the key terms a
+  request would use (`~/.claude/skills/writing-skills/anthropic-best-practices.md
+  § Writing effective descriptions`). The 24-word cap replaces that guide's
+  1024-character limit.
 
 ## Size
 

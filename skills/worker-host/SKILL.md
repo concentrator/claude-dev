@@ -51,5 +51,6 @@ When IAP or sshd fails, `gcloud compute connect-to-serial-port` reaches
 the box independently of the network stack. Exercise it once while
 nothing is broken.
 
-`install-dev.sh` deliberately ships none of the four scripts: they are
-supervisor infrastructure.
+A global install ships this skill into `~/.claude/skills/` but none of
+the four scripts: they are supervisor infrastructure and run from the
+clone, `~/src/claude-dev/scripts/`.

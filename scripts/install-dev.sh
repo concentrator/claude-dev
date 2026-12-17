@@ -14,7 +14,8 @@
 # their self-tests, the writing conventions and the framework's global
 # instructions (dev-instructions.md), each @imported by CLAUDE.md, and -
 # on a project install - the maintenance hygiene section when the target doc
-# lacks it. Hooks the toolset no longer ships are removed, where they are its
+# lacks it, and - on a global full install - the worker-host runbook and the
+# SKILL.md authoring rule. Hooks the toolset no longer ships are removed, where they are its
 # copies, with their settings entries.
 # An install owns only what it copied (scripts/install-manifest.sh): a file
 # in the target that is not its copy stays, and is listed. It refuses a
@@ -79,6 +80,9 @@ BUNDLED="systematic-debugging dispatching-parallel-agents"
 # (install-manifest.sh).
 TREES="skills/dev agents $(printf 'skills/%s ' $BUNDLED)"
 CITED_RULES="code-comments.md claude-md.md"
+OPERATOR_TREES="skills/worker-host"
+OPERATOR_RULES="skills.md"
+[ "$scope" = global ] && TREES="$TREES $OPERATOR_TREES"
 RETIRED="dev-handoff-nudge.sh dev-precompact-state.sh dev-context-fill.sh"
 # The template is the permission pre-flight's input, read at run time
 # (scripts/preflight-permissions.sh), not documentation.
@@ -100,6 +104,15 @@ if [ "$set" = full ]; then
   for s in $BUNDLED; do ship_tree "skills/$s"; done
   ship_tree agents
   for f in $CITED_RULES; do ship "rules/$f"; done
+fi
+
+# 2b. the operator's own skill and rule: the worker-host runbook and the
+#     SKILL.md authoring rule serve the machine the toolset is developed
+#     from, so a global full install ships them and a project install never
+#     does.
+if [ "$set" = full ] && [ "$scope" = global ]; then
+  for t in $OPERATOR_TREES; do ship_tree "$t"; done
+  for f in $OPERATOR_RULES; do ship "rules/$f"; done
 fi
 
 # 3. hooks: copy + register the branch-guard and the secrets guard
