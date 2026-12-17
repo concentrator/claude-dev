@@ -85,5 +85,7 @@ Added to `run.md § Boundary verification`:
 Branch refs stay until the batch MR/PR's decision (`run.md § Merge or
 ask`). Merge = delete the `pre-R<NNN>-B<NNN>` tag and member refs;
 post-merge cleanup deletes the local batch branch, the host the origin
-one (`finish.md § 4` step 4). Discard = delete the batch branch
-(`finish.md § 3`); tag and member refs stay for salvage.
+one (`finish.md § 4` step 4), and a `git fetch --prune` drops the
+remote-tracking refs of branches the host deleted. Discard = delete
+the batch branch (`finish.md § 3`); tag and member refs stay for
+salvage.
