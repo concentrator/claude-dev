@@ -61,9 +61,10 @@ cannot settle is never asked, its claim listed in your report
 4. **On a re-dispatch**, fix every entry of the mismatch list; a claim
    that still has no source is listed in your report as step 3 states.
 5. **Commit** the docs as one commit on the branch
-   (`skills/dev/git-workflow.md § Commit messages`). The docs gate is
-   not yours to run (`skills/dev/companions/documentation.md
-   § Verification gate`).
+   (`skills/dev/git-workflow.md § Commit messages`); a re-dispatch's
+   fixes go in a commit of their own, never amended into the earlier
+   one. The docs gate is not yours to run
+   (`skills/dev/companions/documentation.md § Verification gate`).
 6. **Report back** (§ Outputs).
 
 **Writing.** In the checkout you write only docs - code and plans are
