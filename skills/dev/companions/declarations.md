@@ -21,8 +21,11 @@ commands, the state check on a `State-check:` line in a form
 `toolchain.md § State check` gives - its REST form where `gh pr`
 answers HTTP 403 "GraphQL is not available" - the CI wait on a
 `CI wait:` line in the form `toolchain.md § CI wait` gives, and the
-merge on a `Merge:` line in the form `toolchain.md § Merge` gives. It
-is the single source the run reads:
+merge on a `Merge:` line in the form `toolchain.md § Merge` gives.
+The pre-flight turns every code span in the section that holds a space
+into an allow rule, so a command the run must never execute is named
+outside the section, never in a code span within it. The section is
+the single source the run reads:
 
 - `/dev run` uses it for `permissions.allow`, and for the deny a
   `gh pr merge` line takes (the pre-flight gate in `toolchain.md

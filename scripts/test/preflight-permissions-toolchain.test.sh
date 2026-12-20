@@ -95,6 +95,23 @@ runp --supervisor AI --runner-mode auto
   || die "an absent toolchain prefix passed under auto"
 want "missing Bash(bash t.sh:*)" "the absent toolchain prefix is reported missing"
 
+# A code span wrapped onto the bullet's continuation line is read whole, and
+# the bullet's prose never becomes a command.
+newfix
+{ printf '## Agent toolchain\n\n'
+  printf -- '- Post-merge: `git fetch origin && git branch -f main origin/main &&\n'
+  printf -- '  git checkout main && git branch -d <branch>` - then `make c`\n'
+  printf -- '- Test: `make d`\n'
+  printf -- '- Clean: never `make e`\n'; } > "$PROJ/CLAUDE.md"
+runp --supervisor human --runner-mode default
+want "Bash(git fetch origin && git branch -f main origin/main && git checkout main && git branch -d:*)" \
+  "a span wrapped onto a continuation line is declared whole"
+want "Bash(make c:*)" "a span after a wrapped one on the same bullet is read"
+want "Bash(make d:*)" "the bullet after a wrapped one is read"
+nowant "Bash( - then:*)" "the prose between two spans is not declared"
+# The section's prose does not filter a span (declarations.md § Declared commands).
+want "Bash(make e:*)" "a span is declared whatever prose precedes it"
+
 # --- host-command rules as narrow as their commands ------------------------
 # A rule's `*` matches any text, spaces included, so a rule ending at a `gh api`
 # endpoint reaches every call under it, writes included: no host-command rule,

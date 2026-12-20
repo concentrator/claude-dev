@@ -150,17 +150,17 @@ resolve() {
   missing_list="$missing_list$1"$'\n'; missing_n=$((missing_n + 1))
 }
 
+# A bullet's lines are joined before its code spans are split, so a wrapped span is read whole.
 toolchain_rules() {
   local f s files=()
-  for f in "$project/CLAUDE.md" "$project/.claude/CLAUDE.md"; do [ -f "$f" ] && files+=("$f"); done
-  [ "${#files[@]}" -gt 0 ] || return 0
+  for f in "$project/CLAUDE.md" "$project/.claude/CLAUDE.md"; do [ -f "$f" ] && files+=("$f"); done; [ "${#files[@]}" -gt 0 ] || return 0
   while IFS= read -r s; do
     case "$s" in -*) continue ;; *" "*) ;; *) continue ;; esac
-    s="${s%%<*}"; s="${s%"${s##*[![:space:]]}"}"
-    [ -n "$s" ] && printf 'Bash(%s:*)\n' "$s"
-  done <<< "$(awk 'FNR == 1 { f = 0; b = 0 } /^## Agent toolchain/ { f = 1; next } f && /^## / { f = 0; b = 0 }
-    f && /^[[:space:]]*-[[:space:]]/ { b = 1 } f && /^([^[:space:]-]|$)/ { b = 0 }
-    f && b { n = split($0, a, "`"); for (i = 2; i <= n; i += 2) if (a[i] != "") print a[i] }' "${files[@]}")"
+    s="${s%%<*}"; s="${s%"${s##*[![:space:]]}"}"; [ -n "$s" ] && printf 'Bash(%s:*)\n' "$s"
+  done <<< "$(awk 'function flush() { n = split(buf, a, "`"); for (i = 2; i <= n; i += 2) if (a[i] != "") print a[i]; buf = "" }
+    FNR == 1 { flush(); f = 0; b = 0 } /^## Agent toolchain/ { f = 1; next } f && /^## / { flush(); f = 0; b = 0 }
+    f && /^[[:space:]]*-[[:space:]]/ { flush(); b = 1 } f && /^([^[:space:]-]|$)/ { flush(); b = 0 }
+    f && b { l = $0; sub(/^[[:space:]]+/, "", l); buf = buf (buf == "" ? "" : " ") l } END { flush() }' "${files[@]}")"
 }
 
 # Merge the missing allow rules into the local tier and restate their lines.
