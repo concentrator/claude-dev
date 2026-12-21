@@ -5,7 +5,7 @@ architecture-changing: true
 mode: normal
 ---
 
-- [ ] USER: a throwaway saved workflow shows whether one in
+- [x] USER: a throwaway saved workflow shows whether one in
   `~/.claude/workflows/` runs by name with `args`, whether `agent()` with
   `agentType` runs a seat on its definition's tools and model, and whether the
   session continues that seat by SendMessage once the run returns. Approach:
