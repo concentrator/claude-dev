@@ -5,3 +5,5 @@
 - Item 1: `args`, yes: run by its script path, the script received `{"probe": "x"}` verbatim.
 - Item 1: `agentType`, yes: a `dev-docs-verifier` seat ran with its definition's tools (Read, Bash, plus StructuredOutput) and model (opus), and an added `model: 'sonnet'` ran it on Sonnet with the same tools.
 - Item 1: continuing, no: after the run returned, ListAgents listed neither seat, SendMessage to its label found no agent, and SendMessage to its raw agent id found no transcript to resume; the branch halts here.
+- Item 1: the user dropped the saved workflow: its plan items are removed, outcome 10 no longer names one, and the runner keeps dispatching seats with the Agent tool.
+- Item 1: a seat started with the Agent tool continues: a `dev-docs-verifier` seat that had returned was resumed by SendMessage to its agent id and answered from its earlier context.
