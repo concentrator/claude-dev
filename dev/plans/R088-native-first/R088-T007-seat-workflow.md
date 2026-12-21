@@ -17,7 +17,7 @@ mode: normal
   close fixes, which span items, keep a fresh seat. Approach: `run.md
   § Question resolution`, § Dispatch per item 2, § Checkpoint, `branch-plan.md
   § Session boundary`, § Scope discoveries, `agents/dev-implementer.md`.
-- [ ] The docs gate's mismatch list goes by SendMessage to the doc writer that
+- [x] The docs gate's mismatch list goes by SendMessage to the doc writer that
   wrote the docs, not to a fresh one. Approach: `run.md § Close` 3 and
   § Seats, `agents/dev-doc-writer.md § Inputs`, `documentation.md
   § Verification gate`.

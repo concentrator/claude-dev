@@ -13,10 +13,11 @@ never bypassed - no admin merges.
 A seat is a subagent of the runner, dispatched with the Agent tool in
 the runner's checkout for one item and inheriting the runner's
 permission mode. It lives until its follow-ups are answered - an
-implementer's question or redo continues it (§ Question resolution) -
-and the next item's seat starts fresh, only the branch and the plan
-item carrying over. Seats run one at a time, and the runner runs git
-only while no seat is working.
+implementer's question or redo (§ Question resolution) and a doc
+writer's mismatch list (§ Close 3) continue it - and the next item's
+seat starts fresh, only the branch and the plan item carrying over.
+Seats run one at a time, and the runner runs git only while no seat is
+working.
 
 A seat's agent definition is its one contract: `## Inputs` names what
 the seat works from, `## Steps` what it does and `## Outputs` what it
@@ -29,7 +30,7 @@ file owns, never restating it.
 | Planner | at the detail round, and to fix a strict plan's cold-read gaps once (`write-plan.md` step 6) | `agents/dev-planner.md` |
 | Cold reader | once over a new strict plan before it is approved (`write-plan.md` step 6) | `agents/dev-cold-reader.md`; `companions/verification-policy.md § Comprehension check` |
 | Implementer | per commit item (§ Dispatch per item), continued for its question or redo (§ Question resolution), and once per task report to commit its approved close fixes (§ Close 2, `batch.md § Batch close` 2); in normal mode a small fix takes no fresh one (`branch-plan.md § Scope changes mid-branch`) | `agents/dev-implementer.md` |
-| Doc writer | once per branch whose plan's `## Claims` lists a claim, or, for a plan without `## Claims`, whose diff changes user-facing behavior (§ Close 3) | `agents/dev-doc-writer.md` |
+| Doc writer | once per branch whose plan's `## Claims` lists a claim, or, for a plan without `## Claims`, whose diff changes user-facing behavior, continued with the docs gate's mismatch list (§ Close 3) | `agents/dev-doc-writer.md` |
 | Docs verifier | over every doc the writer touched, strict plans only (§ Close 3) | `agents/dev-docs-verifier.md`; `companions/documentation.md § Verification gate` |
 | Code reviewer | at branch close and at batch close (§ Close 1, `batch.md § Batch close` 1) | `agents/code-reviewer.md`; the steps at left, no companion |
 
@@ -197,9 +198,12 @@ Per branch, when its last non-final item is `[x]`:
    plan without `## Claims`, the commit the branch was cut from. A
    strict plan then runs the gate's verifier over every doc it touched
    (§ Seats), passing it the commit the branch was cut from and the plan
-   file; a normal plan runs none. A non-empty mismatch list
-   re-dispatches one fresh doc writer with the list; its result goes to
-   the user with the list, not to a second verification.
+   file; a normal plan runs none. A non-empty mismatch list goes by
+   SendMessage to the doc writer that wrote the docs, which fixes it
+   with its context intact; a writer the runner cannot reach - a run
+   resumed in a new session - is replaced by one fresh doc writer
+   dispatched with the list. The fixes go to the user with the list,
+   not to a second verification.
    A BLOCKED halts (`branch-plan.md § Stop conditions`); folding never
    skips it (§ Seats).
 4. The runner makes the mandatory final commit (cleanup, plan complete,

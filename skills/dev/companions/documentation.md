@@ -178,8 +178,10 @@ contradicts.
 
 The three return one mismatch list, each entry naming the text and the
 check it fails. The list is the verifier's: none of it is written into
-a doc. A large doc splits across one verifier dispatch per section, the
-split being the dispatcher's: a seat holds no Agent tool.
+a doc. It goes to the docs' author - in a run, by SendMessage to the
+doc writer that wrote them (`run.md § Close` 3). A large doc splits
+across one verifier dispatch per section, the split being the
+dispatcher's: a seat holds no Agent tool.
 
 Either path is artifact-free: version-control history records that the
 review ran; no separate stamp or ledger is kept.
