@@ -11,7 +11,7 @@ mode: normal
   session continues that seat by SendMessage once the run returns. Approach:
   the runner drafts it, the user runs it here, the runner records the output
   under `## Answers` and marks this; a no on continuing halts the branch.
-- [ ] An implementer's question or acceptance-changing concern continues that
+- [x] An implementer's question or acceptance-changing concern continues that
   seat: the runner sends the answer by SendMessage, no revert and no fresh
   seat, the answer still written to `## Answers`; a tier-up rerun and the
   close fixes, which span items, keep a fresh seat. Approach: `run.md

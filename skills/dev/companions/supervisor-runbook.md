@@ -54,7 +54,7 @@ The runner cycles until the scope is delivered:
   |         |
   |         +-- DONE?                -> mark, next ---------------------------------------+
   |         |                                                                             |
-  |         +-- acceptance question? -> user answers, report updated, fresh implementer --+
+  |         +-- acceptance question? -> user answers, report updated, same seat goes on --+
   |         |
   |         +-- last item?           -> close, checkpoint, push, MR/PR
   |                                  |
@@ -77,8 +77,8 @@ The runner cycles until the scope is delivered:
 3. **Runner** routes an acceptance-level question through `run.md
    § Question resolution` (`run.md § Seats`): the item halts, the
    **user** answers under either supervisor mode, the runner writes the
-   answer to the task report's `## Answers`, and a fresh implementer
-   follows.
+   answer to the task report's `## Answers` and sends it to the seat
+   that asked, which goes on.
 4. **Runner** waits on CI with the declared CI wait in the background
    (`git-workflow.md § Merge order`), verifies the boundary from CI and
    artifacts (`run.md § Boundary verification`), then merges the green

@@ -99,8 +99,8 @@ ambiguous, or verification keeps failing after repeated fixes:
 - **Stop.** In normal mode a missing step is the seat's to add
   (§ Plan edits). A blocker the plan can absorb - an ambiguous
   acceptance, a strict plan's missing step - halts the item: the runner
-  reverts its uncommitted edits and asks the user (`run.md § Question
-  resolution`); the next implementer starts from the answer's commit. An
+  asks the user and sends the answer to the seat that reported
+  (`run.md § Question resolution`). An
   invalidated premise halts the branch for the user to route.
   A route question - files, order - is no blocker: decide it in the
   code and report the divergence (§ Plan edits). Never inline-fix
@@ -219,9 +219,10 @@ reason in plan header.
 
 ## Session boundary
 
-A seat starts for one item and shuts down at its exit; only the branch
-and the plan item carry over to the next seat, and a seat outliving its
-item re-bills the finished work on every later call (`run.md § Seats`).
+A seat starts for one item and lives until its follow-ups are answered
+(`run.md § Question resolution`); only the branch and the plan item
+carry over to the next item's seat, and a seat outliving its item
+re-bills the finished work on every later call (`run.md § Seats`).
 The runner session's unit is the scope it runs (`run.md`): at that
 boundary it writes the handoff and asks for `/clear` (`finish.md § 4`).
 

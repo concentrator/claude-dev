@@ -7,3 +7,6 @@
 - Item 1: continuing, no: after the run returned, ListAgents listed neither seat, SendMessage to its label found no agent, and SendMessage to its raw agent id found no transcript to resume; the branch halts here.
 - Item 1: the user dropped the saved workflow: its plan items are removed, outcome 10 no longer names one, and the runner keeps dispatching seats with the Agent tool.
 - Item 1: a seat started with the Agent tool continues: a `dev-docs-verifier` seat that had returned was resumed by SendMessage to its agent id and answered from its earlier context.
+
+## Implementer
+- Item 2: beyond the approach, `run.md § Seats` (lifetime sentence, Implementer row) and § Sync, `supervisor-runbook.md`'s loop diagram and Variant A step 3 now continue the seat; a seat the runner cannot reach, as in a run resumed in a new session, keeps the old revert and fresh seat, and the answer's bookkeeping commit carries the report alone so the seat's edits stay in the tree.

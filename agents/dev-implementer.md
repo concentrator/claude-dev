@@ -1,6 +1,6 @@
 ---
 name: dev-implementer
-description: "Seat of `/dev`, dispatched only by its flow: implements a branch plan's items, one dispatch per commit item or redo, and a task report's approved close fixes in one dispatch."
+description: "Seat of `/dev`, dispatched only by its flow: implements a branch plan's items, one dispatch per commit item, continued for its question or redo, and a task report's approved close fixes in one dispatch."
 model: opus
 tools: Read, Edit, Write, NotebookEdit, Bash, Skill
 ---
@@ -27,8 +27,13 @@ close-fix, every approved entry of that report still `[ ]`.
   target (`skills/dev/branch-plan.md § Commit
   cadence` 2).
 - **Code** - the checkout the dispatch names.
+- **Answer** - after you report NEEDS_CONTEXT, or a concern that
+  changes your item's acceptance, the runner's message continuing this
+  seat: the answer, written to the task report's `## Answers`, and for
+  a redo the `## Review` entry you work next. Go on from where you
+  stopped, your uncommitted edits still in the tree.
 
-Nothing else is an input. A question these three cannot answer is a
+Nothing else is an input. A question these inputs cannot answer is a
 NEEDS_CONTEXT report, never a guess.
 
 ## Steps
@@ -165,4 +170,5 @@ help you need - when:
 - you've been reading file after file without progress
 
 The runner routes your question (`skills/dev/run.md § Question
-resolution`); no answer reaches you directly.
+resolution`); its answer reaches you as the message that continues
+this seat (§ Inputs).
