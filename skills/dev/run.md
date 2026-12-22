@@ -11,10 +11,13 @@ never bypassed - no admin merges.
 ## Seats
 
 A seat is a subagent of the runner, dispatched with the Agent tool in
-the runner's checkout for one item, inheriting the runner's permission
-mode and shut down at its exit; the next seat starts fresh, and only
-the branch and the plan item carry over. Seats run one at a time, and
-the runner runs git only between dispatches.
+the runner's checkout for one item and inheriting the runner's
+permission mode. It lives until its follow-ups are answered - an
+implementer's question or redo (§ Question resolution) and a doc
+writer's mismatch list (§ Close 3) continue it - and the next item's
+seat starts fresh, only the branch and the plan item carrying over.
+Seats run one at a time, and the runner runs git only while no seat is
+working.
 
 A seat's agent definition is its one contract: `## Inputs` names what
 the seat works from, `## Steps` what it does and `## Outputs` what it
@@ -26,8 +29,8 @@ file owns, never restating it.
 | --- | --- | --- |
 | Planner | at the detail round, and to fix a strict plan's cold-read gaps once (`write-plan.md` step 6) | `agents/dev-planner.md` |
 | Cold reader | once over a new strict plan before it is approved (`write-plan.md` step 6) | `agents/dev-cold-reader.md`; `companions/verification-policy.md § Comprehension check` |
-| Implementer | per commit item or redo (§ Dispatch per item), and once per task report to commit its approved close fixes (§ Close 2, `batch.md § Batch close` 2); in normal mode a small fix takes no fresh one (`branch-plan.md § Scope changes mid-branch`) | `agents/dev-implementer.md` |
-| Doc writer | once per branch whose plan's `## Claims` lists a claim, or, for a plan without `## Claims`, whose diff changes user-facing behavior (§ Close 3) | `agents/dev-doc-writer.md` |
+| Implementer | per commit item (§ Dispatch per item), continued for its question or redo (§ Question resolution), and once per task report to commit its approved close fixes (§ Close 2, `batch.md § Batch close` 2); in normal mode a small fix takes no fresh one (`branch-plan.md § Scope changes mid-branch`) | `agents/dev-implementer.md` |
+| Doc writer | once per branch whose plan's `## Claims` lists a claim, or, for a plan without `## Claims`, whose diff changes user-facing behavior, continued with the docs gate's mismatch list (§ Close 3) | `agents/dev-doc-writer.md` |
 | Docs verifier | over every doc the writer touched, strict plans only (§ Close 3) | `agents/dev-docs-verifier.md`; `companions/documentation.md § Verification gate` |
 | Code reviewer | at branch close and at batch close (§ Close 1, `batch.md § Batch close` 1) | `agents/code-reviewer.md`; the steps at left, no companion |
 
@@ -103,9 +106,9 @@ skipped, noted for the checkpoint, never re-implemented; else its
 branch per plan - and per commit checkbox:
 
 1. Dispatch a fresh implementer naming the plan file - the item it
-   works is the first `[ ]`, the one `## Review` entry of the task report
-   a redo's dispatch names (2), or every entry a close-fix dispatch names
-   (§ Close 2, `batch.md § Batch close` 2) - on the model
+   works is the first `[ ]`, the one `## Review` entry of a redo whose
+   seat was replaced (§ Question resolution), or every entry a close-fix
+   dispatch names (§ Close 2, `batch.md § Batch close` 2) - on the model
    `companions/verification-policy.md § Models` selects. Its
    loop is the plan's `type:` mode file
    (`feat.md`, `fix.md`, `refactor.md`); `doc`/`test`/`mnt` run
@@ -115,7 +118,7 @@ branch per plan - and per commit checkbox:
    `[x]` stands, and the runner writes the redo the user's answer asks for
    as a `## Review` entry of the task report in the `branch-plan.md § Task
    report` form for the plan's mode, a strict entry's `Evidence:` line
-   citing the concern, which the next dispatch names. Any
+   citing the concern, which goes to that seat with the answer. Any
    other concern the runner writes there as it arises, a `## Review`
    entry in the same form, which the close resolves.
    NEEDS_CONTEXT → § Question resolution. An item still red after its
@@ -143,21 +146,27 @@ already settles is answered by citing it (`dev-instructions.md § Scope`); any
 other goes to the **user** as
 the seat's text, under either supervisor mode; a question whose answer is a
 choice among options goes through the AskUserQuestion tool, the options drawn
-from the seat's report. The halt reverts the item's
-uncommitted edits - `git read-tree --reset -u HEAD` and removal of the
-untracked files the seat created - so the branch stands at its last commit.
-The runner writes the answer - the user's, or the citation of the home
-that settles it - to the task report's `## Answers`,
-naming the item it answers (`branch-plan.md § Task report`), in a
-bookkeeping commit on the item's branch; in a strict run plan text is
-unchanged, an approved plan edit included. A fresh implementer then
-starts from that commit. A seat never resumes.
+from the seat's report. The runner writes the answer - the user's, or
+the citation of the home that settles it - to the task report's
+`## Answers`, naming the item it answers (`branch-plan.md § Task
+report`), in a bookkeeping commit of the report alone on the item's
+branch, the seat's uncommitted edits left in the tree; in a strict run
+plan text is unchanged, an approved plan edit included. It then sends
+the answer, and a redo's `## Review` entry (§ Dispatch per item 2), by
+SendMessage to the seat that reported, which goes on with its context
+and edits intact. A seat the runner cannot reach - a run resumed in a
+new session - is replaced: the runner reverts the item's uncommitted
+edits - `git read-tree --reset -u HEAD` and removal of the untracked
+files the seat created - and a fresh implementer starts from the
+answer's commit. A tier-up rerun (`companions/verification-policy.md
+§ Models`) and the close fixes (§ Close 2) keep a fresh seat.
 
 A route question - which files, which order, toward the same outcome -
 costs no seat and no approval: the implementer decides it in the code and
-reports the divergence. An implementer's inputs are the plan, the docs and
-the code (`agents/dev-implementer.md § Inputs`), so an answer reaches the next
-implementer only through the task report beside the plan. Each answer is
+reports the divergence. An implementer's inputs are the plan, the docs, the
+code and an answer sent to it (`agents/dev-implementer.md § Inputs`), so an
+answer reaches a later implementer only through the task report beside the
+plan. Each answer is
 carried into the report's `## Supervisor decisions` section at
 checkpoint.
 
@@ -189,9 +198,12 @@ Per branch, when its last non-final item is `[x]`:
    plan without `## Claims`, the commit the branch was cut from. A
    strict plan then runs the gate's verifier over every doc it touched
    (§ Seats), passing it the commit the branch was cut from and the plan
-   file; a normal plan runs none. A non-empty mismatch list
-   re-dispatches one fresh doc writer with the list; its result goes to
-   the user with the list, not to a second verification.
+   file; a normal plan runs none. A non-empty mismatch list goes by
+   SendMessage to the doc writer that wrote the docs, which fixes it
+   with its context intact; a writer the runner cannot reach - a run
+   resumed in a new session - is replaced by one fresh doc writer
+   dispatched with the list. The fixes go to the user with the list,
+   not to a second verification.
    A BLOCKED halts (`branch-plan.md § Stop conditions`); folding never
    skips it (§ Seats).
 4. The runner makes the mandatory final commit (cleanup, plan complete,
@@ -227,7 +239,8 @@ more mergeable than a batch missing its report. Then:
 - **Halt** → failed item reported. A question halt - an implementer's
   acceptance-changing concern, NEEDS_CONTEXT or an absorbable blocker
   (`branch-plan.md § Scope discoveries`; § Seats) - takes § Question resolution,
-  whose revert drops the item's uncommitted edits; any other halt - a red tier
+  which continues the seat with the item's uncommitted edits, or reverts them
+  for a fresh one when the seat cannot be reached; any other halt - a red tier
   (`branch-plan.md § Stop conditions`) - keeps the work intact. The run
   resumes on the same scope.
 
@@ -295,5 +308,6 @@ On "status": per initiative - merged / in-flight / halted / escalated,
 with MR/PR links - derived from artifacts at ask time (task
 checkboxes, reports, state-check output). Resolving an escalation
 re-dispatches the affected item - a fresh implementer on the plan,
-re-read where it changed. The run ends when the scope is delivered or
+re-read where it changed - save a question, whose seat § Question
+resolution continues. The run ends when the scope is delivered or
 only escalations remain; report which.

@@ -28,8 +28,8 @@ carries its intent, or the rule aligns with the default.
 8. Native permission modes, settings and hooks settle permissions.
 9. The toolset installs by copying files onto a machine, never
    overwriting the user's own files or settings.
-10. A saved workflow carries the run sequence and its loop bound, and a
-    seat loads only the text its step needs.
+10. A seat lives until its follow-ups are answered, and loads only the
+    text its step needs.
 11. A weekly cloud routine audits the repository against the current
     defaults and docs and opens a plan MR/PR adding each new finding as
     a line in the backlog of `MAINTENANCE.md`, never one already listed.

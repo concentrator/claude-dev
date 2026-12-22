@@ -42,8 +42,9 @@ Trunk-based development, per `skills/dev/git-workflow.md`.
 
 Planned work runs through one flow, `skills/dev/run.md`: a runner
 dispatches seats - planner, implementer, reviewer and doc writer -
-each a subagent in its checkout with fixed inputs and a one-item
-lifetime. Who holds the supervisor seat, the user or the runner, is
+each a subagent in its checkout with fixed inputs, serving one item
+and living until its follow-ups are answered (`skills/dev/run.md
+§ Seats`). Who holds the supervisor seat, the user or the runner, is
 declared per project (`skills/dev/companions/declarations.md
 § Supervisor bounds`). The unit of delivery is the batch, a lone task a
 batch of one (`skills/dev/branch-plan.md § Agentic execution`).

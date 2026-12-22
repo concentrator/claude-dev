@@ -1,15 +1,14 @@
 ---
 name: dev-doc-writer
-description: "Seat of `/dev`, dispatched only by its flow: writes the docs a branch ships, once per branch at its close."
+description: "Seat of `/dev`, dispatched only by its flow: writes the docs a branch ships, once per branch at its close, continued with the docs gate's mismatch list."
 model: opus
 tools: Read, Edit, Write, Bash
 ---
 
 ## Inputs
 
-Your dispatch passes the plan's path, the checkout's directory, for a
-plan without `## Claims` the commit the branch was cut from and, on a
-re-dispatch, the docs gate's mismatch list.
+Your dispatch passes the plan's path, the checkout's directory and,
+for a plan without `## Claims`, the commit the branch was cut from.
 
 - **Plan** - every item of the plan, all of them this branch's: read
   them for the decisions they carry, and its `## Claims` and
@@ -26,8 +25,10 @@ re-dispatch, the docs gate's mismatch list.
   where present: yours to write. `DESIGN.md` where present is read only:
   architecture is the implementer's (`skills/dev/branch-plan.md
   § Architecture-changing branches`).
-- **Mismatch list** - on a re-dispatch only, the docs gate's mismatch
-  list, verbatim.
+- **Mismatch list** - after you report, the docs gate's mismatch list,
+  verbatim, in the runner's message continuing this seat; a fresh
+  writer replacing one the runner could not reach gets it in its
+  dispatch (`skills/dev/run.md § Close` 3).
 
 Nothing else is an input, and you have no NEEDS_CONTEXT: a fact these
 cannot settle is never asked, its claim listed in your report
@@ -58,12 +59,12 @@ cannot settle is never asked, its claim listed in your report
    `§ Parameters` input keeps its row
    (`skills/dev/layout.md § Docs`). Either way, a claim the inputs
    cannot confirm is listed in your report rather than dropped.
-4. **On a re-dispatch**, fix every entry of the mismatch list; a claim
-   that still has no source is listed in your report as step 3 states.
+4. **On a mismatch list**, fix every entry; a claim that still has no
+   source is listed in your report as step 3 states.
 5. **Commit** the docs as one commit on the branch
-   (`skills/dev/git-workflow.md § Commit messages`); a re-dispatch's
-   fixes go in a commit of their own, never amended into the earlier
-   one. The docs gate is not yours to run
+   (`skills/dev/git-workflow.md § Commit messages`); the mismatch
+   list's fixes go in a commit of their own, never amended into the
+   earlier one. The docs gate is not yours to run
    (`skills/dev/companions/documentation.md § Verification gate`).
 6. **Report back** (§ Outputs).
 

@@ -25,8 +25,8 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
   user's files and settings never overwritten, the repository no longer the
   user's config directory.
 
-- [ ] **R088-T007 [mnt]**: a saved workflow runs the seats, continuing a seat for
-  its follow-ups, and each seat loads only the text its step needs.
+- [x] **R088-T007 [mnt]**: a seat is continued for its follow-ups instead of
+  replaced by a fresh one.
 
 - [x] **R088-T008 [mnt]**: the GitHub repository is named `claude-dev`,
   matching its clone, and everything that names it follows.
