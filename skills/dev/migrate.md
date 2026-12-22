@@ -91,6 +91,9 @@ from `git ls-files` (`layout.md § Layout file`). Propose deletion of
 any restated global rules. Keep it within the `rules/claude-md.md`
 limits (§ Content, § Size and structure).
 
+Under `release-routine: yes`, add `## [Unreleased]` to the CHANGELOG when
+absent: above the newest entry when one exists, else the `start.md § 3` seed.
+
 ## 5. Quality infrastructure
 
 Check inventory against the baseline: lint configured + a passing smoke

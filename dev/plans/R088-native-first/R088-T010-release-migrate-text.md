@@ -28,7 +28,7 @@ mode: normal
   § Conventions` when absent, asked as `start.md § 3` asks it. Approach: the
   Conventions list in `migrate.md § 4`, citing `start.md § 3` for the question
   rather than restating it.
-- [ ] Under `release-routine: yes`, `/dev migrate` adds `## [Unreleased]` to the
+- [x] Under `release-routine: yes`, `/dev migrate` adds `## [Unreleased]` to the
   CHANGELOG: above the newest entry when one exists, else the `start.md § 3`
   seed. Approach: one sentence in `migrate.md § 4` after the Conventions list.
 - [ ] Complete the branch: cleanup (stale/temp data), mark plan complete,
