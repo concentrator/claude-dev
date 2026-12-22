@@ -9,7 +9,7 @@ mode: normal
   MR/PR, no long-lived release line, fixes rolling forward on `main`, and the
   tag message is the version, `-m "X.Y.Z"`. Approach: § Releases rewritten
   to cite `release.md` step 8, which takes `-m "X.Y.Z"` in place of `<short>`.
-- [ ] The release plan's archive move rides the release branch, never a commit
+- [x] The release plan's archive move rides the release branch, never a commit
   on the default branch: once step 1 finds every entry `[x]` or the user drops
   the rest, the user is asked and a yes moves it in the stamp commit. Approach:
   `release.md` step 7 takes the move and step 10 goes; `plan.md § Archival`'s

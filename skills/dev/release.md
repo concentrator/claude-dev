@@ -30,14 +30,15 @@ Generic release flow. Projects override via
    record (`plan.md § Approval and closure`).
 6. **Release notes.** Generate from the CHANGELOG diff, as the body of the
    release MR/PR step 8 opens.
-7. **Commit on release branch.** Message: `Stamp vX.Y.Z release`.
+7. **Commit on release branch.** Message: `Stamp vX.Y.Z release`. When
+   step 1 found every entry of `<plans>/release-<version>.md` `[x]` or the
+   user dropped the rest, ask whether to archive it; a yes moves it to
+   `<plans>/archive/` in this commit, never a commit on the default branch.
 8. **Hand off.** `git push -u origin release/vX.Y.Z` → CI-gated MR/PR → merge
    to `main`, then tag trunk: `git tag -a vX.Y.Z -m "X.Y.Z"` + `git push
    origin vX.Y.Z`. No release branch kept (`git-workflow.md § Releases`).
 9. **Project-specific publish.** Run the project's publish step per CLAUDE.md
    (npm/cargo/registry). Skip if not applicable.
-10. **Plan cleanup.** If `<plans>/release-<version>.md` is all `[x]`, offer to
-    move to `<plans>/archive/`.
 
 ## Rules
 
