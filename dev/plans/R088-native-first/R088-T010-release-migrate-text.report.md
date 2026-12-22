@@ -11,3 +11,8 @@
 ## Implementer
 
 - Item 4: the release plan belongs to no R, so `git-workflow.md § Trunk`'s `plan/` slug rule also names its branch, `plan/release-vX.Y.Z`, beside the audit's dated one.
+
+## Answers
+
+- Item 4: the no-tag case is fixed in this branch: with no `v*` tag, closed tasks are counted over the whole history and the version offered is `v0.1.0`.
+- Item 1: the dogfooding tag message is fixed in this branch, `-m 0.1.0`.
