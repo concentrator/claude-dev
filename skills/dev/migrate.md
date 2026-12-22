@@ -75,7 +75,8 @@ Write `.claude/DESIGN.md` (≤1000 words inline). User approves.
 ## 4. CLAUDE.md alignment
 
 Ensure project `CLAUDE.md` has `## Conventions` (release-routine,
-publish-external, `review:` where the project sets the review's cost -
+publish-external, `comments:` when absent, asked as `start.md § 3`
+asks it, `review:` where the project sets the review's cost -
 `companions/verification-policy.md § Models` - and a `<docs>/index.md`
 pointer if the docs layer is used) + stack, base branch, and that the
 project's instructions, the root `CLAUDE.md` or `.claude/CLAUDE.md`,

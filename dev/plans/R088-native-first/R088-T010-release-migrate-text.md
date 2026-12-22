@@ -24,7 +24,7 @@ mode: normal
   per `templates.md § Release plan` with the open planned branches the user
   picks, committed on a `plan/` branch. Approach: a `release.md § Release
   plan` section; the SKILL.md `release` row and `templates.md` cite it.
-- [ ] `/dev migrate` adds the `comments:` convention line to `CLAUDE.md
+- [x] `/dev migrate` adds the `comments:` convention line to `CLAUDE.md
   § Conventions` when absent, asked as `start.md § 3` asks it. Approach: the
   Conventions list in `migrate.md § 4`, citing `start.md § 3` for the question
   rather than restating it.
