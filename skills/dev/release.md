@@ -32,7 +32,7 @@ Generic release flow. Projects override via
    release MR/PR step 8 opens.
 7. **Commit on release branch.** Message: `Stamp vX.Y.Z release`.
 8. **Hand off.** `git push -u origin release/vX.Y.Z` → CI-gated MR/PR → merge
-   to `main`, then tag trunk: `git tag -a vX.Y.Z -m "<short>"` + `git push
+   to `main`, then tag trunk: `git tag -a vX.Y.Z -m "X.Y.Z"` + `git push
    origin vX.Y.Z`. No release branch kept (`git-workflow.md § Releases`).
 9. **Project-specific publish.** Run the project's publish step per CLAUDE.md
    (npm/cargo/registry). Skip if not applicable.

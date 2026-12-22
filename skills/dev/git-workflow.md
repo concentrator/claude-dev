@@ -158,9 +158,10 @@ Scannable, not a wall of text.
 
 ## Releases - tag-on-trunk
 
-`main` is always releasable; a release tags `main` at the release commit
-with an annotated semver tag (`git tag -a vX.Y.Z -m "X.Y.Z"`), pushed
-explicitly (`git push origin vX.Y.Z`). No release branch - fixes roll
+`main` is always releasable. A release's stamp rides a short-lived
+`release/vX.Y.Z` branch merged by MR/PR; `main` is then tagged with an
+annotated semver tag whose message is the version, `-m "X.Y.Z"`, pushed
+explicitly (`release.md` step 8). No long-lived release line - fixes roll
 forward on `main`.
 
 ## Enforcement

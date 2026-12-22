@@ -4,7 +4,7 @@ type: doc
 mode: normal
 ---
 
-- [ ] `git-workflow.md § Releases` states the policy and `release.md` the
+- [x] `git-workflow.md § Releases` states the policy and `release.md` the
   commands: the stamp rides a short-lived `release/vX.Y.Z` branch merged by
   MR/PR, no long-lived release line, fixes rolling forward on `main`, and the
   tag message is the version, `-m "X.Y.Z"`. Approach: § Releases rewritten
