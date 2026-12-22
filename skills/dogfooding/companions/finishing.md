@@ -16,7 +16,7 @@ the project, then judges.
 4. **Verify `main`:** shallow pull, `git status --short` empty, the report
    present, tests green (`node --test`), the app runs, `CHANGELOG.md` stamped.
 5. **Tag the release by hand** on a trusted machine:
-   `git tag -a v0.1.0 <release merge sha> -m v0.1.0 && git push origin v0.1.0`.
+   `git tag -a v0.1.0 <release merge sha> -m 0.1.0 && git push origin v0.1.0`.
    Cloud sessions cannot create tags.
 6. **Verify the report's toolset claims** against the tested commit before
    repeating them.
