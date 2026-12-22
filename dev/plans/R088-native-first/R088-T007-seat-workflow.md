@@ -21,7 +21,7 @@ mode: normal
   wrote the docs, not to a fresh one. Approach: `run.md § Close` 3 and
   § Seats, `agents/dev-doc-writer.md § Inputs`, `documentation.md
   § Verification gate`.
-- [ ] `DESIGN.md` says a seat lives until its follow-ups are answered.
+- [x] `DESIGN.md` says a seat lives until its follow-ups are answered.
   Approach: `§ Git & delivery model`, where it gives a seat a one-item
   lifetime.
 - [ ] Complete the branch: cleanup (stale/temp data), mark plan complete,
