@@ -12,3 +12,6 @@
 ## Implementer
 - Item 2: beyond the approach, `run.md § Seats` (lifetime sentence, Implementer row) and § Sync, `supervisor-runbook.md`'s loop diagram and Variant A step 3 now continue the seat; a seat the runner cannot reach, as in a run resumed in a new session, keeps the old revert and fresh seat, and the answer's bookkeeping commit carries the report alone so the seat's edits stay in the tree.
 - Item 3: as item 2 does for the implementer, a doc writer the runner cannot reach, as in a run resumed in a new session, is replaced by a fresh one dispatched with the list; `run.md § Seats`' lifetime sentence names the mismatch list beside the implementer's follow-ups.
+
+## Review
+- [ ] Item 4: the implementer contract calls `DESIGN.md` an input and never a target, while an `architecture-changing` plan carries an item that edits it - agents/dev-implementer.md:26
