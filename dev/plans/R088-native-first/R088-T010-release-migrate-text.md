@@ -14,7 +14,7 @@ mode: normal
   the rest, the user is asked and a yes moves it in the stamp commit. Approach:
   `release.md` step 7 takes the move and step 10 goes; `plan.md § Archival`'s
   "offered by the `release` skill" still holds.
-- [ ] A release-plan entry's mark rides its task mark: the branch's final
+- [x] A release-plan entry's mark rides its task mark: the branch's final
   commit, or for a batch member the batch branch at `batch.md § Batch close` 4,
   never the R's close-out MR/PR. Approach: the backlog cites `branch-plan.md
   § Batches`, but the text is `batch.md § Boundary verification`'s close-out
