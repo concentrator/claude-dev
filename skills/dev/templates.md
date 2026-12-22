@@ -88,8 +88,8 @@ lines.
 
 ## Release plan `release-vX.Y.Z.md`
 
-Created by `/dev plan release` (requires ≥1 closed task since the last
-release). One checkbox per planned branch, which `write-plan.md` step 7
+Created by `/dev plan release` (`release.md § Release plan`). One
+checkbox per planned branch, which `write-plan.md` step 7
 adds; the `[x]` is a closing-routine bookkeeping mark
 (`branch-plan.md § Closing routine`; auto and untracked
 modes place marks per `batch.md § Batch close` / `finish § 4`). The

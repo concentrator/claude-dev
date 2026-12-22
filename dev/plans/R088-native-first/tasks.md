@@ -35,7 +35,7 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
   found close: release steps, release plan entries, CHANGELOG seed, plan header
   fence, committer value, batch-close fix seat, attribution precedence.
 
-- [ ] **R088-T010 [doc]**: release and migrate text agree - one tag message,
+- [x] **R088-T010 [doc]**: release and migrate text agree - one tag message,
   the release branch, the plan's archive move, release marking, a step that
   writes the release plan; migrate adds `comments:` and `## [Unreleased]`.
 
@@ -48,16 +48,6 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
   examples, the batch-close queue, the README.
 
 ## Backlog
-
-### R088-T010
-
-- `release.md` step 8 tags with `-m "<short>"`, `git-workflow.md § Releases` with `-m "X.Y.Z"`.
-- `git-workflow.md § Releases` says "No release branch", while `release.md` step 3 cuts `release/vX.Y.Z`.
-- `release.md` step 10 offers the release plan's archive move after the merge, a commit on the default branch.
-- `branch-plan.md § Batches` routes release marking to the close-out MR/PR, while `release.md` step 1 has it ride each branch's final commit.
-- `/dev plan release` routes to `release.md`, which has no step that writes a release plan.
-- `/dev migrate` does not add the `comments:` convention line to an existing project's `CLAUDE.md § Conventions`.
-- `/dev migrate` does not add `## [Unreleased]` to an existing project's CHANGELOG.
 
 ### R088-T011
 

@@ -32,7 +32,7 @@ candidates the state offers as its options.
 | `batch [R<NNN>]` | Compose `R<NNN>-B<NNN>.md` (members, order) for that initiative; no R → ask | `batch.md § Batches` |
 | `milestone <id>` | Milestone plan (cross-initiative order) | `plan.md` |
 | `<slug>` | Adjust an existing branch plan | `write-plan.md` |
-| `release` | Release plan (next semver) | `release.md` |
+| `release` | Release plan (next semver) | `release.md § Release plan` |
 | (bare) | Ask | - |
 
 Round-gate rules: `plan.md § Planning rounds`.
