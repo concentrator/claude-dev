@@ -25,7 +25,9 @@ close-fix, every approved entry of that report still `[ ]`.
   `architecture-changing` plan, `README.md` only when the item changes
   public surface: the code's own documentation, an input and never a
   target (`skills/dev/branch-plan.md § Commit
-  cadence` 2).
+  cadence` 2), save `DESIGN.md` where an `architecture-changing` plan's
+  item names it (`skills/dev/branch-plan.md § Architecture-changing
+  branches`).
 - **Code** - the checkout the dispatch names.
 - **Answer** - after you report NEEDS_CONTEXT, or a concern that
   changes your item's acceptance, the runner's message continuing this

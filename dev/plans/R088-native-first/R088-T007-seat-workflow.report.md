@@ -14,7 +14,7 @@
 - Item 3: as item 2 does for the implementer, a doc writer the runner cannot reach, as in a run resumed in a new session, is replaced by a fresh one dispatched with the list; `run.md § Seats`' lifetime sentence names the mismatch list beside the implementer's follow-ups.
 
 ## Review
-- [ ] Item 4: the implementer contract calls `DESIGN.md` an input and never a target, while an `architecture-changing` plan carries an item that edits it - agents/dev-implementer.md:26
+- [x] Item 4: the implementer contract called `DESIGN.md` an input and never a target, while an `architecture-changing` plan carries an item that edits it, fixed - agents/dev-implementer.md:26
 - [x] Close review: step 1 still dispatched a fresh implementer for a redo that step 2 sends to its seat, fixed - skills/dev/run.md:108
 - [x] Close review: the Answer input promised uncommitted edits to a redo, whose item is already committed, fixed - agents/dev-implementer.md:30
 - [x] Close review: outcome 10 keeps "loads only the text its step needs" with no task delivering it, won't fix: the user kept the wording for the R088 closure check - dev/plans/R088-native-first/requirements.md:31
