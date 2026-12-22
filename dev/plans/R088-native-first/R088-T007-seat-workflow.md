@@ -21,11 +21,6 @@ mode: normal
   wrote the docs, not to a fresh one. Approach: `run.md § Close` 3 and
   § Seats, `agents/dev-doc-writer.md § Inputs`, `documentation.md
   § Verification gate`.
-- [ ] A cite of `<file> § <section>` loads that section alone: a line in
-  `dev-instructions.md`, which every seat receives, says how, and each seat
-  definition cites the sections its steps need, never a whole file. Approach:
-  the line (Read's offset and limit from the heading's line, say), the
-  whole-file cites in `agents/`, then `branch-plan.md § Session boundary`.
 - [ ] `DESIGN.md` says a seat lives until its follow-ups are answered.
   Approach: `§ Git & delivery model`, where it gives a seat a one-item
   lifetime.

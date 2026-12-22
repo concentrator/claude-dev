@@ -26,7 +26,7 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
   user's config directory.
 
 - [ ] **R088-T007 [mnt]**: a seat is continued for its follow-ups instead of
-  replaced by a fresh one, and each seat loads only the text its step needs.
+  replaced by a fresh one.
 
 - [x] **R088-T008 [mnt]**: the GitHub repository is named `claude-dev`,
   matching its clone, and everything that names it follows.
