@@ -76,8 +76,8 @@ Added to `run.md § Boundary verification`:
   opened after the batch MR/PR merges. A release-plan entry's mark
   rides its task mark, so a member's rides the batch branch at
   `§ Batch close` 4, never the close-out. Verify that the batch left
-  them alone and that the close-out is queued; a batch marking the R
-  `[x]` in ROADMAP has closed on an
+  the closure and archival marks alone and that the close-out is
+  queued; a batch marking the R `[x]` in ROADMAP has closed on an
   unverified criterion, since CI-green criteria are only verifiable on
   the MR/PR the batch itself creates (`plan.md § Approval and
   closure`, `§ Archival`).

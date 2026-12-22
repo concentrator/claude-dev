@@ -234,8 +234,8 @@ facts, never links. If a doc needs a fact from `archive/`, promotion
 missed it; move the fact. (Closure-evidence stamps citing archived
 findings are historical, not operative.)
 
-Also archived at the user's option: release plans after the release
-ships (offered by the `release` skill), milestone plans with every
+Also archived at the user's option: release plans in the release's
+stamp commit (offered by the `release` skill), milestone plans with every
 entry `[x]` (offered by `/dev plan milestone <id>`), and pre-DEV
 legacy artifacts (plan files with no `task:` header). Legacy
 `REQ-XXX`: folded into `REQUIREMENTS.md`, files removed (§ ID format).

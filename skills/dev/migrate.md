@@ -75,12 +75,12 @@ Write `.claude/DESIGN.md` (≤1000 words inline). User approves.
 ## 4. CLAUDE.md alignment
 
 Ensure project `CLAUDE.md` has `## Conventions` (release-routine,
-publish-external, `comments:` when absent, asked as `start.md § 3`
-asks it, `review:` where the project sets the review's cost -
-`companions/verification-policy.md § Models` - and a `<docs>/index.md`
-pointer if the docs layer is used) + stack, base branch, and that the
-project's instructions, the root `CLAUDE.md` or `.claude/CLAUDE.md`,
-hold an `## Agent toolchain`
+publish-external, `comments:`, `review:` where the project sets the
+review's cost - `companions/verification-policy.md § Models` - and a
+`<docs>/index.md` pointer if the docs layer is used; a missing
+`comments:` line is asked as `start.md § 3` asks it) + stack, base
+branch, and that the project's instructions, the root `CLAUDE.md` or
+`.claude/CLAUDE.md`, hold an `## Agent toolchain`
 section (VCS host + build/test/lint/change-request/state-check/CI
 wait commands - `companions/declarations.md`) and a `## Layout` section
 after `## Supervision` where present and after `## Agent toolchain`
