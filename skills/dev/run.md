@@ -106,9 +106,9 @@ skipped, noted for the checkpoint, never re-implemented; else its
 branch per plan - and per commit checkbox:
 
 1. Dispatch a fresh implementer naming the plan file - the item it
-   works is the first `[ ]`, the one `## Review` entry of the task report
-   a redo's dispatch names (2), or every entry a close-fix dispatch names
-   (§ Close 2, `batch.md § Batch close` 2) - on the model
+   works is the first `[ ]`, the one `## Review` entry of a redo whose
+   seat was replaced (§ Question resolution), or every entry a close-fix
+   dispatch names (§ Close 2, `batch.md § Batch close` 2) - on the model
    `companions/verification-policy.md § Models` selects. Its
    loop is the plan's `type:` mode file
    (`feat.md`, `fix.md`, `refactor.md`); `doc`/`test`/`mnt` run

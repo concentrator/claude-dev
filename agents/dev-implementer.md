@@ -30,8 +30,9 @@ close-fix, every approved entry of that report still `[ ]`.
 - **Answer** - after you report NEEDS_CONTEXT, or a concern that
   changes your item's acceptance, the runner's message continuing this
   seat: the answer, written to the task report's `## Answers`, and for
-  a redo the `## Review` entry you work next. Go on from where you
-  stopped, your uncommitted edits still in the tree.
+  a redo the `## Review` entry you work next, in its own commit. After
+  NEEDS_CONTEXT go on from where you stopped, your uncommitted edits
+  still in the tree.
 
 Nothing else is an input. A question these inputs cannot answer is a
 NEEDS_CONTEXT report, never a guess.
