@@ -24,7 +24,7 @@ mode: normal
 - [x] `DESIGN.md` says a seat lives until its follow-ups are answered.
   Approach: `§ Git & delivery model`, where it gives a seat a one-item
   lifetime.
-- [ ] Complete the branch: cleanup (stale/temp data), mark plan complete,
+- [x] Complete the branch: cleanup (stale/temp data), mark plan complete,
   mark the task `[x]` in the R's `tasks.md` plus any release-plan entry,
   commit, the resolved task report included. (Batch members: the task
   mark rides the batch branch.)
