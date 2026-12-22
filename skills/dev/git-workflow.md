@@ -57,7 +57,9 @@ commands`).
   `plan/r<NNN>-t<NNN>` (legacy global ids: `plan/t<NNN>`). Multiple
   initiatives list ids: `plan/r014-r015-tasks`. The weekly audit's
   backlog belongs to no R, so its branch is dated instead:
-  `plan/audit-<YYYY-MM-DD>` (`MAINTENANCE.md § Weekly audit`).
+  `plan/audit-<YYYY-MM-DD>` (`MAINTENANCE.md § Weekly audit`), and a
+  release plan's by its version: `plan/release-vX.Y.Z`
+  (`release.md § Release plan`).
 - Branches are short-lived and single-owner: merge within a day, two
   days absolute max; keep ≤ 3 active.
 - **Merge policy.** Every MR/PR, whatever its prefix, merges after its

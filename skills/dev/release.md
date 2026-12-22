@@ -47,3 +47,20 @@ Generic release flow. Projects override via
 - Never auto-tag, push, or amend published commits.
 - No code review: each change was reviewed once, at its branch or batch
   close (`run.md § Close` 1, `batch.md § Batch close` 1).
+
+## Release plan
+
+`/dev plan release` writes the next release plan.
+
+1. **Closed work.** At least one task closed since the last release: a
+   `- [x] **R<NNN>-T<NNN>` line that `git diff $(git describe --abbrev=0
+   --tags --match 'v*')..HEAD -- '<plans>/*/tasks.md'` adds. None → stop,
+   naming why.
+2. **Version.** The next semver: the last `v*` tag bumped by the level -
+   major, minor or patch - the user picks.
+3. **Branches.** Ask which open planned branches the release takes: the
+   branch plans whose task is `[ ]` in its `tasks.md`, several picks
+   allowed.
+4. **Write.** Cut `plan/release-vX.Y.Z` (`git-workflow.md § Trunk`),
+   write `<plans>/release-vX.Y.Z.md` per `templates.md § Release plan`,
+   one entry per picked branch, and commit it there.

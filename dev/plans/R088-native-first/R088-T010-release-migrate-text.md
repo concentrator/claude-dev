@@ -19,7 +19,7 @@ mode: normal
   never the R's close-out MR/PR. Approach: the backlog cites `branch-plan.md
   § Batches`, but the text is `batch.md § Boundary verification`'s close-out
   bullet, which drops "with the release marking".
-- [ ] `/dev plan release` writes the next release plan: the next semver, at
+- [x] `/dev plan release` writes the next release plan: the next semver, at
   least one task closed since the last `v*` tag, `<plans>/release-vX.Y.Z.md`
   per `templates.md § Release plan` with the open planned branches the user
   picks, committed on a `plan/` branch. Approach: a `release.md § Release
