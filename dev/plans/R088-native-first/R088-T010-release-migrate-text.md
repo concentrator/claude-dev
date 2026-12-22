@@ -31,7 +31,7 @@ mode: normal
 - [x] Under `release-routine: yes`, `/dev migrate` adds `## [Unreleased]` to the
   CHANGELOG: above the newest entry when one exists, else the `start.md § 3`
   seed. Approach: one sentence in `migrate.md § 4` after the Conventions list.
-- [ ] Complete the branch: cleanup (stale/temp data), mark plan complete,
+- [x] Complete the branch: cleanup (stale/temp data), mark plan complete,
   mark the task `[x]` in the R's `tasks.md` plus any release-plan entry,
   delete the `### R088-T010` backlog lines and heading, commit, the resolved
   task report included. (Batch members: the task mark rides the batch branch.)
