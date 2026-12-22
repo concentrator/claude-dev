@@ -54,10 +54,12 @@ Generic release flow. Projects override via
 
 1. **Closed work.** At least one task closed since the last release: a
    `- [x] **R<NNN>-T<NNN>` line that `git diff $(git describe --abbrev=0
-   --tags --match 'v*')..HEAD -- '<plans>/*/tasks.md'` adds. None → stop,
-   naming why.
+   --tags --match 'v*' 2>/dev/null || git hash-object -t tree
+   /dev/null)..HEAD -- '<plans>/*/tasks.md'` adds; with no `v*` tag the
+   range starts at the empty tree, so the whole history counts. None →
+   stop, naming why.
 2. **Version.** The next semver: the last `v*` tag bumped by the level -
-   major, minor or patch - the user picks.
+   major, minor or patch - the user picks; with no `v*` tag, `v0.1.0`.
 3. **Branches.** Ask which open planned branches the release takes: the
    branch plans whose task is `[ ]` in its `tasks.md`, several picks
    allowed.
