@@ -4,7 +4,7 @@ type: mnt
 mode: normal
 ---
 
-- [ ] A `CLAUDE.local.md` Edit or Write asks for approval as a `CLAUDE.md`
+- [x] A `CLAUDE.local.md` Edit or Write asks for approval as a `CLAUDE.md`
   one does: the user tier's `permissions.ask` gains
   `Edit(//**/CLAUDE.local.md)`, and `MAINTENANCE.md § Repair` names it among
   the governed files. Approach: the user's settings edit lands before the
