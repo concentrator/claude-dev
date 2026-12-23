@@ -10,9 +10,9 @@ mode: normal
   the governed files. Approach: the user's settings edit lands before the
   commit, no seat editing the settings surface (`run.md § Seats`); then the
   § Repair sentence. `rules/claude-md.md § Approval` already reads the rule.
-- [ ] The CI-wait retry's `sleep 30 && <CI wait>` runs promptless: the
+- [x] The CI-wait retry's `sleep 30 && <CI wait>` runs promptless: the
   permission template allows `Bash(sleep:*)`, its source `git-workflow.md
-  § Merge policy`'s retry. Approach: `auto-permissions.template.json`, then
+  § Merge order`'s retry. Approach: `auto-permissions.template.json`, then
   its row in `seat-permissions.md § Bash prefix set`; this repository's
   pre-flight then reports the rule missing until the user's `--apply`.
 - [ ] Under `--runner-mode auto` a tier's `Bash(*)`, which auto drops, covers
