@@ -421,6 +421,36 @@ hook's entry, or to add a missing `attribution` key
 | `dev-branch-state.sh` | UserPromptSubmit | none |
 | `dev-session-brief.sh` | SessionStart | `compact\|resume\|clear\|startup` |
 
+Each PreToolUse guard denies these tool calls before they run:
+
+- `dev-branch-guard.sh`, judging the repository the call targets, not
+  the session's directory, blocks:
+  - on the default branch:
+    - a file write there, unless the path is gitignored
+    - a commit there
+    - a push to it
+  - any other push that is:
+    - a force push: `-f`, `--force`, `--force-with-lease` or a
+      `+<refspec>`
+    - one sending a commit that no remote-tracking ref holds and that
+      carries a `Claude-Session` trailer
+  - a move that loses work:
+    - a `git checkout` or `git switch` into the default branch while
+      tracked files have uncommitted changes, or one creating a branch
+      under its name
+    - `git reset` with `--hard`, `--merge` or `--keep`
+    - `git stash drop` and `git stash clear`
+    - a `git checkout` or `git restore` of the whole tree, such as
+      `git restore .`; one naming its paths passes
+- `dev-secrets-guard.sh` blocks secret-shaped content, as
+  `secret-patterns.sh` defines it, except on a line marked
+  `secrets-guard: allow`:
+  - a file write carrying it to a path that is not gitignored
+  - a `git add` or `git commit` carrying it
+
+([`dev-branch-guard.sh`](hooks/dev-branch-guard.sh),
+[`dev-secrets-guard.sh`](hooks/dev-secrets-guard.sh)).
+
 On a global and a `--project` install alike, the installer writes the
 `attribution` setting with `commit` and `pr` empty and `sessionUrl`
 false, so a commit carries no attribution trailer and an MR/PR no

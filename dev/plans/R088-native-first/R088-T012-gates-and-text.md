@@ -36,7 +36,7 @@ mode: normal
   `MAINTENANCE.md` and `dev/` among them. Approach: `README.md` alone, each
   row's facts kept; a cell too long for a list moves its detail to a list
   under the table.
-- [ ] The README says what each PreToolUse guard blocks: the branch guard a
+- [x] The README says what each PreToolUse guard blocks: the branch guard a
   write, commit or push landing on the default branch, a force push and the
   moves that lose work; the secrets guard secret-shaped content entering a
   tracked file or a commit. Approach: beside the hook table of `README.md
