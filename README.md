@@ -426,10 +426,10 @@ Each PreToolUse guard denies these tool calls before they run:
 - `dev-branch-guard.sh`, judging the repository the call targets, not
   the session's directory, blocks:
   - on the default branch:
-    - a file write there, unless the path is gitignored
-    - a commit there
-    - a push to it
-  - any other push that is:
+    - a file write, unless the path is gitignored
+    - a commit
+  - a push landing on the default branch, from any branch
+  - a push that is:
     - a force push: `-f`, `--force`, `--force-with-lease` or a
       `+<refspec>`
     - one sending a commit that no remote-tracking ref holds and that
@@ -446,7 +446,10 @@ Each PreToolUse guard denies these tool calls before they run:
   `secret-patterns.sh` defines it, except on a line marked
   `secrets-guard: allow`:
   - a file write carrying it to a path that is not gitignored
-  - a `git add` or `git commit` carrying it
+  - a `git add` while any unstaged change or any untracked file that is
+    not gitignored carries it, whichever paths the command names
+  - a `git commit` whose staged additions or command text carry it, `-a`
+    adding the unstaged changes
 
 ([`dev-branch-guard.sh`](hooks/dev-branch-guard.sh),
 [`dev-secrets-guard.sh`](hooks/dev-secrets-guard.sh)).

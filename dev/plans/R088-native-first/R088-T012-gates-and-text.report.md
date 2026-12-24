@@ -7,3 +7,5 @@
 
 - [ ] Item 2: the pre-push hook still runs every test suite locally right before CI does - .githooks/pre-push
 - [ ] Item 6: prose past § Contents still runs inline enumerations, § DEV artifacts among them, outside the opening and rows the item names - README.md
+- [x] Item 7: the guard list understates what `git add` scans, and nests a push to the default branch as if only one made from it were blocked - README.md:428
+- [x] Item 7: the guard doc-sync pair names no README section, so the next guard change would miss it - MAINTENANCE.md:159
