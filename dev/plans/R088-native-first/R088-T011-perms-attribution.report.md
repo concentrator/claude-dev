@@ -9,3 +9,7 @@
 
 - [ ] Item 6: `claude auto-mode critique` has not judged the new entries, the user tier still holding the earlier ones - skills/dev/companions/auto-mode.template.json:1
 - [ ] Item 6: the list of soft_deny entries does not name DEV Disclosure - README.md:93
+- [ ] Close review: the paragraph on what the installer writes to `settings.json` omits the `attribution` setting - README.md:339
+- [ ] Close review: the list of what the guards block omits the `Claude-Session` push rule, a doc-sync pair of `MAINTENANCE.md`, on a branch whose plan is not `architecture-changing` - DESIGN.md:107
+- [x] Close review: the header comment kept one line unwrapped - hooks/dev-branch-guard.sh:10
+- [x] Close review: the deny reason states the rule as `a commit carries no trailer` - hooks/dev-branch-guard.sh:236 - won't fix: the reason uses the wording of `dev-instructions.md § Writing`, which it cites

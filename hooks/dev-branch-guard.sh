@@ -7,14 +7,14 @@
 # tool-call JSON on stdin; emits a PreToolUse "deny" decision when the
 # write, commit, or push actually targets a trunk, for a force push in
 # any spelling, and for a push sending a commit no remote-tracking ref
-# holds that carries a Claude-Session trailer. Silent (allow) otherwise. Judges the real target, never the
-# session cwd: a write is judged by the repo owning the (physically
-# resolved) target path - tracked-side on a trunk denies from any cwd;
-# gitignored, repo-less, or working-branch targets allow. A commit or push
-# is judged by the repo it targets - the last literal `cd` or `git -C
-# <path>` before it, else the cwd; a repo the same command creates
-# (`git init`) and a compound `checkout -b && commit` are allowed. Fails
-# open.
+# holds that carries a Claude-Session trailer. Silent (allow) otherwise.
+# Judges the real target, never the session cwd: a write is judged by the
+# repo owning the (physically resolved) target path - tracked-side on a
+# trunk denies from any cwd; gitignored, repo-less, or working-branch
+# targets allow. A commit or push is judged by the repo it targets - the
+# last literal `cd` or `git -C <path>` before it, else the cwd; a repo the
+# same command creates (`git init`) and a compound `checkout -b && commit`
+# are allowed. Fails open.
 #
 # It also refuses three moves that lose work, judged per command segment
 # against the repo that segment targets: a `checkout`/`switch` into a
