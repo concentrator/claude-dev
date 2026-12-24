@@ -51,11 +51,14 @@ When the last member is merged into the batch branch:
    branch `run.md § Close` 1 reviewed is not checked against its plan
    again. A folded-branch defect beyond batch-branch fixup halts and
    reports.
-2. Fixes land as batch-branch commits; queue judgment calls. The runner
-   writes each fix as a `## Review` entry of the task report of the member
-   whose code it changes, the last in batch order when it changes
-   several. Each member with entries then takes one fresh implementer,
-   in batch order, which commits them as `run.md § Close` 2 does.
+2. Fixes land as batch-branch commits; judgment calls queue. The runner
+   writes each, fix or judgment call, as a `## Review` entry of the task
+   report of the member whose code it concerns, the last in batch order
+   when it concerns several. Each member with approved fixes then takes
+   one fresh implementer, in batch order, which commits them as
+   `run.md § Close` 2 does. The batch report lists each queued call
+   (`companions/report-template.md`), and `run.md § Merge or ask` reads
+   it back.
 3. The full tier is CI's, on the batch MR/PR
    (`companions/declarations.md § Declared commands`). A project with no
    `CI wait:` line runs `Test (full)` here instead, once; red → halt.

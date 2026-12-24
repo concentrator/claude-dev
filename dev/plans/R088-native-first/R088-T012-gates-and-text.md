@@ -26,7 +26,7 @@ mode: normal
   `Agent(...)`, the tool's name, not `Task(...)`. Approach: the three calls
   under § 2 of `skills/dispatching-parallel-agents/SKILL.md`; sonnet, as the
   file and lines are named and nothing is left to decide.
-- [ ] `batch.md § Batch close` 2 names where a judgment call queues: a
+- [x] `batch.md § Batch close` 2 names where a judgment call queues: a
   `## Review` entry in the task report of the member whose code it concerns,
   as `run.md § Close` 2 queues its own, the batch report listing it and
   `run.md § Merge or ask` reading it back. Approach: that step alone.
