@@ -39,7 +39,7 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
   the release branch, the plan's archive move, release marking, a step that
   writes the release plan; migrate adds `comments:` and `## [Unreleased]`.
 
-- [ ] **R088-T011 [mnt]**: permissions and attribution - rules for
+- [x] **R088-T011 [mnt]**: permissions and attribution - rules for
   `CLAUDE.local.md` and the CI-wait `sleep`, the pre-flight under `auto`, the
   `autoMode` entries, a gate on session trailers, the `attribution` setting.
 
@@ -48,15 +48,6 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
   examples, the batch-close queue, the README.
 
 ## Backlog
-
-### R088-T011
-
-- `CLAUDE.local.md` has no `permissions.ask` rule, so its rule keeps a propose-and-wait step.
-- No allow rule covers the `sleep` the CI-wait retry runs.
-- The pre-flight counts a user-tier `Bash(*)` as covering every declared Bash rule under `auto`, which drops it.
-- The `autoMode` soft_deny entries name no visible DEV-run trigger or must-name slot, nor presume an unseen MR diff.
-- No gate stops a `Claude-Session` trailer before push.
-- The install does not write the `attribution` setting that the no-trailer intent relies on.
 
 ### R088-T012
 
@@ -71,3 +62,4 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
 ### Unassigned
 
 - No command starts a remote runner, and `supervisor-runbook.md` Variant B omits pulling the host's `~/.claude` first.
+- `run.md § Boundary verification` names no listing of an MR/PR's changed paths before the merge, which the DEV Instruction Change entry holds a merge without.

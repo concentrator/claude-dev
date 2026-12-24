@@ -52,8 +52,8 @@ covers() {
 }
 
 # The first tier reaching rule $1, or nothing. $2 selects the list and the
-# match: `allow` covers, `deny` is the exact string a declared deny needs,
-# `denies` covers - a tier deny wide enough to swallow a declared allow rule.
+# match: `allow` covers, bar a `Bash(*)` under auto, which drops it; `deny` is
+# the exact string a declared deny needs; `denies` covers, a deny swallowing an allow.
 tier_of() {
   local t v r
   for t in user project local; do
@@ -62,7 +62,7 @@ tier_of() {
       [ -n "$r" ] || continue
       case "$2" in
         deny) [ "$r" = "$1" ] || continue ;;
-        *)    covers "$r" "$1" || continue ;;
+        *)    [ "$2:$r:$runner_mode" != "allow:Bash(*):auto" ] && covers "$r" "$1" || continue ;;
       esac
       printf '%s' "$t"; return 0
     done <<< "${!v}"

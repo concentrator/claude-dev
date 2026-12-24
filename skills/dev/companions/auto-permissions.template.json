@@ -31,6 +31,7 @@
       "Bash(glab mr view:*)",
       "Bash(gh pr checks:*)",
       "Bash(glab ci status:*)",
+      "Bash(sleep:*)",
 
       "Bash(sed:*)",
       "Bash(grep:*)",

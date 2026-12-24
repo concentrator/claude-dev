@@ -2,7 +2,8 @@
 # Tests how scripts/preflight-permissions.sh reads CLAUDE.md § Agent toolchain:
 # the section is read from the root CLAUDE.md and .claude/CLAUDE.md, ends with
 # its file, and each declared command - the CI wait among them - becomes a Bash
-# prefix rule resolved against the tiers.
+# prefix rule resolved against the tiers; and how it reads the permission
+# template, which stops the run when it resolves only in part.
 # Run: bash scripts/test/preflight-permissions-toolchain.test.sh
 set -uo pipefail
 # Never inherit a git environment - see scripts/test/isolation.test.sh.
@@ -47,10 +48,12 @@ sat() {
           | map("Bash(git push -u origin " + . + "/*)"))), deny: $d}}' "$TPL" > "$1"
 }
 
+# $SUT runs a fixture copy of the script instead of the tracked one, for the
+# case whose template must be damaged.
 runp() {
   OUT=$(HOME="$FIX" PREFLIGHT_USER_SETTINGS="$FIX/user.json" \
         PREFLIGHT_CLAUDE_JSON="$FIX/claude.json" \
-        bash "$SCRIPT" --project "$PROJ" "$@" 2>&1); RC=$?
+        bash "${SUT:-$SCRIPT}" --project "$PROJ" "$@" 2>&1); RC=$?
 }
 # Report lines are column-padded; assertions read them space-collapsed.
 has()  { printf '%s\n' "$OUT" | tr -s ' ' | grep -qF -- "$1"; }
@@ -172,6 +175,26 @@ nowant "deny reaches it" "the --admin deny swallows no declared allow rule"
 printf '{"autoMode":{"classifyAllShell":true}}\n' > "$FIX/user.json"
 runp --supervisor AI --runner-mode auto
 want "present (project) $ADMIN" "the --admin deny is checked when auto drops the Bash allow rules"
+
+# --- a template that resolves only in part stops the run -------------------
+# jq aborts a filter error after emitting the rules before it, so a template
+# carrying a non-string in .permissions.allow yields a short declared set that
+# is not empty - the run must stop on jq's status, not report the survivors as
+# a whole set. The script is copied so $TEMPLATE resolves beside the copy and
+# the tracked template is left alone.
+newfix; sat "$PT" "$PAIR"
+mkdir -p "$FIX/scripts" "$FIX/skills/dev/companions"
+cp "$SCRIPT" "$FIX/scripts/"; SUT="$FIX/scripts/preflight-permissions.sh"
+jq '.permissions.allow[1] = {"not": "a string"}' "$TPL" \
+  > "$FIX/skills/dev/companions/auto-permissions.template.json"
+runp --supervisor AI --runner-mode auto
+[ "$RC" -ne 0 ] && pass "a template resolving only in part stops the run" \
+  || die "a template resolving only in part passed"
+want "cannot apply: the permission template resolved no declared set" \
+  "the stop names the partial resolve"
+want "not a string" "jq's own message reaches the operator"
+nowant "present (" "a partial resolve reports no rule"
+unset SUT
 
 (( fail == 0 )) && echo "preflight-permissions-toolchain.test: ALL OK"
 exit $fail

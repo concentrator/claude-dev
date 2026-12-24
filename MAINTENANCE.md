@@ -68,9 +68,9 @@ Initial defaults - tune per project.
 
 Governed files ask before an Edit or Write: the `permissions.ask` list
 of `~/.claude/settings.json` holds every `CLAUDE.md`,
-`dev-instructions.md`, `SKILL.md`, `.claude/rules/` file and
-`.claude/settings*.json`, and this clone's `rules/` by its absolute
-path. A shell edit to one is proposed and awaits approval
+`CLAUDE.local.md`, `dev-instructions.md`, `SKILL.md`, `.claude/rules/`
+file and `.claude/settings*.json`, and this clone's `rules/` by its
+absolute path. A shell edit to one is proposed and awaits approval
 (`claude-md.md` / `skills.md` § Approval). Repairs:
 
 - Broken JSON / invalid settings → fix or revert.

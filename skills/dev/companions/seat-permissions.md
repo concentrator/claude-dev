@@ -31,7 +31,9 @@ blanket `Bash(*)`, a wildcarded interpreter such as `Bash(python*)`,
 package-manager run commands, and every `Agent` and `Monitor` rule -
 and routes a command no rule matches to its classifier. A rule set the
 mode drops is neither declared nor checked, so the set carries none of
-those. The set splits by enforcement rather than by seat.
+those, and under auto a tier's `Bash(*)` covers no declared rule: a rule
+it alone carried, in any tier, reports `missing`. The set splits by
+enforcement rather than by seat.
 
 - The **mode-independent set** binds in every permission mode.
 - The **Bash prefix set** binds in every mode as well, auto keeping
@@ -184,6 +186,7 @@ declared allow rule but its own string.
 | one `Bash(git push -u origin <prefix>/*)` per prefix, the strings' one home being `toolchain.md § Permission carve-out` 1 | `finish.md § 3` step 2's `git push -u origin <branch>` at `run.md § Checkpoint`'s accept; declared under carve-out pattern 1 alone |
 | `Bash(gh pr view:*)`, `Bash(glab mr view:*)` | `CLAUDE.md § Agent toolchain`'s State-check line |
 | `Bash(gh pr checks:*)`, `Bash(glab ci status:*)` | `CLAUDE.md § Agent toolchain`'s CI wait line |
+| `Bash(sleep:*)` | `git-workflow.md § Merge order`'s retry, `sleep 30 && <CI wait>` |
 | the project's declared commands | `CLAUDE.md § Agent toolchain` |
 | `Bash(gh *--admin*)`, a deny | `CLAUDE.md § Agent toolchain`'s Merge line, where its rule is `Bash(gh pr merge:*)` (`toolchain.md § Merge`) |
 
@@ -307,8 +310,22 @@ either, no source naming a seat that reads one.
 
 `companions/auto-mode.template.json` is the run's `autoMode` block,
 read by the `auto` classifier: an environment entry describing a DEV
-run and soft_deny entries for the action-level always-ask list of
+run, with the actions that show one in a transcript, and soft_deny
+entries for the action-level always-ask list of
 `companions/declarations.md § Supervisor bounds`, with no allow entry.
+The classifier reads a transcript's actions, not their output, so each
+soft_deny entry opens with the must-name slot Claude Code's own entries
+carry, the specifics its block reason names, and triggers on what an
+action shows: the command, its arguments, the path written. An entry
+judges a merge by the paths an action in the transcript names, never
+by the MR/PR's diff, which no action shows; DEV Instruction Change
+holds a merge after no listing of its changed paths as one that
+changes them, a seat's edits sitting in the seat's own transcript, and
+the listing's output stays the runner's to read. The environment entry
+reads `Supervisor: AI` as the user's authorization of the runner's
+merge for Claude Code's Merge Without Review entry, and the
+`## Supervision` and `## Layout` lines as they stand on the default
+branch.
 Each list keeps `"$defaults"`, which splices Claude Code's built-in
 entries in at that place; a list without it replaces them. The template sets no
 `classifyAllShell`, so narrow Bash allow rules keep binding under `auto`

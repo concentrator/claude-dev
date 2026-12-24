@@ -5,15 +5,16 @@
 # default branch, resolved per is_trunk() below -
 # so all work goes through a branch (git-workflow trunk rule). Reads the
 # tool-call JSON on stdin; emits a PreToolUse "deny" decision when the
-# write, commit, or push actually targets a trunk, and for a force push in
-# any spelling. Silent (allow) otherwise. Judges the real target, never the
-# session cwd: a write is judged by the repo owning the (physically
-# resolved) target path - tracked-side on a trunk denies from any cwd;
-# gitignored, repo-less, or working-branch targets allow. A commit or push
-# is judged by the repo it targets - the last literal `cd` or `git -C
-# <path>` before it, else the cwd; a repo the same command creates
-# (`git init`) and a compound `checkout -b && commit` are allowed. Fails
-# open.
+# write, commit, or push actually targets a trunk, for a force push in
+# any spelling, and for a push sending a commit no remote-tracking ref
+# holds that carries a Claude-Session trailer. Silent (allow) otherwise.
+# Judges the real target, never the session cwd: a write is judged by the
+# repo owning the (physically resolved) target path - tracked-side on a
+# trunk denies from any cwd; gitignored, repo-less, or working-branch
+# targets allow. A commit or push is judged by the repo it targets - the
+# last literal `cd` or `git -C <path>` before it, else the cwd; a repo the
+# same command creates (`git init`) and a compound `checkout -b && commit`
+# are allowed. Fails open.
 #
 # It also refuses three moves that lose work, judged per command segment
 # against the repo that segment targets: a `checkout`/`switch` into a
@@ -216,6 +217,23 @@ case "$tool" in
         pbr=$(git -C "$pdir" rev-parse --abbrev-ref HEAD 2>/dev/null)
         [ -n "$pbr" ] && is_trunk "$pdir" "$pbr" \
           && deny "branch-guard: refusing a bare 'git push' on '$pbr' - it targets the default branch; deliver via an MR/PR (git-workflow § Enforcement)."
+      fi
+      # A session trailer on an outgoing commit - one on no remote-tracking
+      # ref - reachable from what the push sends: each refspec's source,
+      # else HEAD. A deletion (empty source) sends none; an unresolvable
+      # source passes.
+      srcs=() sent=(HEAD)
+      (( ${#refspecs[@]} )) && sent=("${refspecs[@]}")
+      for rs in "${sent[@]}"; do
+        src="${rs%%:*}"
+        [ -n "$src" ] && git -C "$pdir" rev-parse -q --verify "$src^{commit}" >/dev/null 2>&1 \
+          && srcs+=("$src")
+      done
+      if (( ${#srcs[@]} )); then
+        tcommit=$(git -C "$pdir" log --format='%h ("%s")%x1f%(trailers:key=Claude-Session,valueonly,separator=%x20)' \
+          "${srcs[@]}" --not --remotes -- 2>/dev/null | awk -F '\037' '$2 != "" { print $1; exit }')
+        [ -n "$tcommit" ] \
+          && deny "branch-guard: refusing 'git push' - outgoing commit $tcommit carries a Claude-Session trailer, and a commit carries no trailer (dev-instructions.md § Writing); drop it from the unpushed commit, then push."
       fi
       pscan="$pbefore"
     done

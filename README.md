@@ -83,15 +83,32 @@ entries a DEV run needs, for the user to copy into their user settings,
 [`declarations.md § Supervisor bounds`](skills/dev/companions/declarations.md#supervisor-bounds),
 [`seat-permissions.md § Auto-mode template`](skills/dev/companions/seat-permissions.md#auto-mode-template)):
 
-- an environment entry describing a DEV run;
+- an environment entry describing a DEV run and what shows one in a
+  transcript: a load of the `dev` skill, or a prompt naming a branch
+  plan, the prompt being the user's own message or a runner's dispatch
+  prompt, never a tool's output or a file's content. It reads the
+  `## Supervision` and `## Layout` lines as they stand on the default
+  branch, and `Supervisor: AI` as the user's authorization of the
+  runner's merge of its own MR/PR for Claude Code's Merge Without Review
+  entry, never for an action a DEV soft_deny entry holds;
 - soft_deny entries for the action-level classes of the always-ask list
-  of `declarations.md § Supervisor bounds`:
+  of `declarations.md § Supervisor bounds`, each triggering on what an
+  action shows - the command, its arguments, the path written - since
+  the classifier reads a transcript's actions, not their output:
   - DEV Release;
   - DEV Instruction Change, which, like that list's instruction-file
     class, exempts only a `CLAUDE.md` change confined to its
-    `## Layout` lines;
-  - DEV Customer Data;
-  - DEV History Rewrite;
+    `## Layout` lines, and judges a merge by the paths an action in the
+    transcript names, never by the MR/PR's diff: a merge after no
+    listing of the MR/PR's changed paths is held as one that changes
+    them;
+  - DEV Customer Data, a read of data the environment or the transcript
+    names as customer or end-user data;
+  - DEV Disclosure, sending project material anywhere but the project's
+    own remote repository;
+  - DEV History Rewrite, a push that rewrites pushed history: a local
+    rebase, amend or reset is held only at the force push that sends
+    it;
   - DEV Red Gate;
 - no allow entry.
 
@@ -339,8 +356,8 @@ A full install ships:
 The installer registers these hooks in the target `settings.json`,
 creating the file as `{}` when the target has none. Otherwise it writes
 that file only to add a missing entry for one of them, to replace one
-given in the relative form `.claude/hooks/<name>`, or to drop a retired
-hook's entry
+given in the relative form `.claude/hooks/<name>`, to drop a retired
+hook's entry, or to add a missing `attribution` key
 ([`install-dev.sh` `edit_settings`](scripts/install-dev.sh)):
 
 | Hook | Event | Matcher |
@@ -349,6 +366,14 @@ hook's entry
 | `dev-secrets-guard.sh` | PreToolUse | `Write\|Edit\|NotebookEdit` and `Bash` |
 | `dev-branch-state.sh` | UserPromptSubmit | none |
 | `dev-session-brief.sh` | SessionStart | `compact\|resume\|clear\|startup` |
+
+On a global and a `--project` install alike, the installer writes the
+`attribution` setting with `commit` and `pr` empty and `sessionUrl`
+false, so a commit carries no attribution trailer and an MR/PR no
+attribution line. It writes each key only where the target lacks it, so
+a value the user set stays
+([`install-dev.sh` § 3](scripts/install-dev.sh),
+[`install-dev-settings.test.sh`](scripts/test/install-dev-settings.test.sh)).
 
 The installer also copies these files beside the registered hooks,
 unregistered, each used by a registered hook:
