@@ -25,7 +25,7 @@ mode: normal
   own value stays; global and project installs alike, `dev-instructions.md`
   shipping to both. Approach: an `edit_settings` call in `install-dev.sh`
   § 3, then `install-dev-settings.test.sh`, its keeps-its-bytes case included.
-- [ ] A `git push` whose outgoing commits, those on no remote-tracking ref,
+- [x] A `git push` whose outgoing commits, those on no remote-tracking ref,
   carry a `Claude-Session` trailer is denied before it runs, the reason
   naming the commit and `dev-instructions.md § Writing`. Approach: the push
   rules of `hooks/dev-branch-guard.sh`, then a test beside
