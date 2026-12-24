@@ -318,7 +318,14 @@ soft_deny entry opens with the must-name slot Claude Code's own entries
 carry, the specifics its block reason names, and triggers on what an
 action shows: the command, its arguments, the path written. An entry
 judges a merge by the paths an action in the transcript names, never
-by the MR/PR's diff, which no action shows.
+by the MR/PR's diff, which no action shows; DEV Instruction Change
+holds a merge after no listing of its changed paths as one that
+changes them, a seat's edits sitting in the seat's own transcript, and
+the listing's output stays the runner's to read. The environment entry
+reads `Supervisor: AI` as the user's authorization of the runner's
+merge for Claude Code's Merge Without Review entry, and the
+`## Supervision` and `## Layout` lines as they stand on the default
+branch.
 Each list keeps `"$defaults"`, which splices Claude Code's built-in
 entries in at that place; a list without it replaces them. The template sets no
 `classifyAllShell`, so narrow Bash allow rules keep binding under `auto`
