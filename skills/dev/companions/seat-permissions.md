@@ -310,8 +310,15 @@ either, no source naming a seat that reads one.
 
 `companions/auto-mode.template.json` is the run's `autoMode` block,
 read by the `auto` classifier: an environment entry describing a DEV
-run and soft_deny entries for the action-level always-ask list of
+run, with the actions that show one in a transcript, and soft_deny
+entries for the action-level always-ask list of
 `companions/declarations.md § Supervisor bounds`, with no allow entry.
+The classifier reads a transcript's actions, not their output, so each
+soft_deny entry opens with the must-name slot Claude Code's own entries
+carry, the specifics its block reason names, and triggers on what an
+action shows: the command, its arguments, the path written. An entry
+judges a merge by the paths an action in the transcript names, never
+by the MR/PR's diff, which no action shows.
 Each list keeps `"$defaults"`, which splices Claude Code's built-in
 entries in at that place; a list without it replaces them. The template sets no
 `classifyAllShell`, so narrow Bash allow rules keep binding under `auto`

@@ -30,7 +30,7 @@ mode: normal
   naming the commit and `dev-instructions.md § Writing`. Approach: the push
   rules of `hooks/dev-branch-guard.sh`, then a test beside
   `dev-push-guard.test.sh`.
-- [ ] Each `autoMode` soft_deny entry names a trigger the classifier sees in
+- [x] Each `autoMode` soft_deny entry names a trigger the classifier sees in
   the action - the command, its arguments, the path written - and judges no
   merge by an MR/PR diff the transcript does not show. Approach: the
   template, `seat-permissions.md § Auto-mode template`, `declarations.md
