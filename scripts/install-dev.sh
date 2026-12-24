@@ -179,6 +179,10 @@ edit_settings 'def retired: (.command // "") as $c | any($names | split(" ")[]; 
   if (.hooks | type) == "object" then .hooks |= with_entries(
     if any(.value[]?.hooks[]?; retired) then .value |= unhook(retired) | select(.value | length > 0) else . end)
   else . end' --arg names "$RETIRED"
+# Attribution: dev-instructions.md § Writing has commits and MR/PRs carry no
+# attribution, which Claude Code's `attribution` setting enforces; each key is
+# written only where the target lacks it, so a user's own value stays.
+edit_settings '.attribution = ({commit: "", pr: "", sessionUrl: false} + (.attribution // {}))'
 
 # 4. shipped Tier-1 checks - the ones with no dependency on this repo's
 #    own layout; adopters wire them into their CI (the batch-tags gate

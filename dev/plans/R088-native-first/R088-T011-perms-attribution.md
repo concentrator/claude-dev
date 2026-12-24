@@ -20,7 +20,7 @@ mode: normal
   tier. Approach: `covers` or `tier_of` in `preflight-permissions.sh`, kept
   within the 300-line cap `check-code-size.sh` holds it at; a case beside
   case 6 of its test; a clause in `seat-permissions.md § What enforces what`.
-- [ ] The install writes `attribution` with `commit` and `pr` empty and
+- [x] The install writes `attribution` with `commit` and `pr` empty and
   `sessionUrl` false, each key only where the target lacks it, so a user's
   own value stays; global and project installs alike, `dev-instructions.md`
   shipping to both. Approach: an `edit_settings` call in `install-dev.sh`
