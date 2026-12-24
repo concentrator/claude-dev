@@ -30,7 +30,7 @@ mode: normal
   `## Review` entry in the task report of the member whose code it concerns,
   as `run.md § Close` 2 queues its own, the batch report listing it and
   `run.md § Merge or ask` reading it back. Approach: that step alone.
-- [ ] The README states its enumerations as lists or table rows, never
+- [x] The README states its enumerations as lists or table rows, never
   inline comma-runs (`documentation.md § Formatting`): its opening and the
   § Contents rows that run one, `.claude/settings.json`, `.github/`,
   `MAINTENANCE.md` and `dev/` among them. Approach: `README.md` alone, each
