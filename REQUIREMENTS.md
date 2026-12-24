@@ -62,7 +62,8 @@ seats without touching the default branch:
   default branch advances only when the batch MR merges.
 - The batch close phase reviews the full batch diff at the review's
   cost (`verification-policy.md § Models`), applies fixes on the batch
-  branch, re-runs tests + lint, and checks docs coherence.
+  branch and checks docs coherence; the full test tier runs once, as CI
+  on the batch MR (`declarations.md § Declared commands`).
 - A written checkpoint report (`R<NNN>-B<NNN>.report.md` - per-branch + batch
   sections, cost and defect outcomes) is mandatory; accept is invalid
   without it.

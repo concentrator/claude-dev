@@ -60,13 +60,13 @@ granularity and a one-line pointer to the index in `§ Conventions`
 
 Set up the `migrate.md § 5` baseline (lint + smoke test + CI on every
 MR/PR; deferral key included), asking through the AskUserQuestion tool
-before each item. Offer the
-shipped Tier-1 checks `install-dev.sh --project` placed under
-`.claude/scripts/` (checks in `ci/`, self-tests in `test/`), wired
-into that CI; the batch-tags gate enforces via a local pre-push
-hook - its CI run only reports a skip. Document run commands in
-`CLAUDE.md`, the wait on the CI just wired as the `CI wait:` line of
-`§ Agent toolchain` (`companions/declarations.md § Declared commands`).
+before each item. Offer the shipped Tier-1 checks `install-dev.sh
+--project` placed under `.claude/scripts/` (checks in `ci/`, self-tests
+in `test/`), wired into that CI; the batch-tags gate enforces via a
+local pre-push hook - its CI run only reports a skip. Document run
+commands in `CLAUDE.md`, the wait on the CI just wired as the `CI wait:`
+line of `§ Agent toolchain` (`companions/declarations.md § Declared
+commands`).
 An `install-dev.sh --project` install into a git repo appended the
 plan-text gate (`check-plan-text.sh`), then the code-size gate
 (`check-code-size.sh`), to the `Test (fast):` line, else the `Test:`
