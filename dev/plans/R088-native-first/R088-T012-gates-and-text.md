@@ -22,7 +22,7 @@ mode: normal
   confirmation with no declared host. Approach: `brainstorm.md` step 4,
   `start.md § 1` and § 4, the opening of `finish.md § 4`; sonnet, as each
   site is named and no design choice is left.
-- [ ] (sonnet) The dispatching-parallel-agents skill's examples dispatch with
+- [x] (sonnet) The dispatching-parallel-agents skill's examples dispatch with
   `Agent(...)`, the tool's name, not `Task(...)`. Approach: the three calls
   under § 2 of `skills/dispatching-parallel-agents/SKILL.md`; sonnet, as the
   file and lines are named and nothing is left to decide.
