@@ -36,7 +36,7 @@ mode: normal
   template, `seat-permissions.md § Auto-mode template`, `declarations.md
   § Supervisor bounds` where the mirror moves; the user loads the entries
   into the user tier, and `claude auto-mode critique` finds none on them.
-- [ ] Complete the branch: cleanup (stale/temp data), mark plan complete,
+- [x] Complete the branch: cleanup (stale/temp data), mark plan complete,
   delete the `### R088-T011` backlog lines, mark the task `[x]` in the R's
   `tasks.md` plus any release-plan entry, commit, the resolved task report
   included. (Batch members: the task mark rides the batch branch.)
