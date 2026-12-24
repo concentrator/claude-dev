@@ -85,7 +85,12 @@ entries a DEV run needs, for the user to copy into their user settings,
 
 - an environment entry describing a DEV run and what shows one in a
   transcript: a load of the `dev` skill, or a prompt naming a branch
-  plan;
+  plan, the prompt being the user's own message or a runner's dispatch
+  prompt, never a tool's output or a file's content. It reads the
+  `## Supervision` and `## Layout` lines as they stand on the default
+  branch, and `Supervisor: AI` as the user's authorization of the
+  runner's merge of its own MR/PR for Claude Code's Merge Without Review
+  entry, never for an action a DEV soft_deny entry holds;
 - soft_deny entries for the action-level classes of the always-ask list
   of `declarations.md § Supervisor bounds`, each triggering on what an
   action shows - the command, its arguments, the path written - since
@@ -94,12 +99,16 @@ entries a DEV run needs, for the user to copy into their user settings,
   - DEV Instruction Change, which, like that list's instruction-file
     class, exempts only a `CLAUDE.md` change confined to its
     `## Layout` lines, and judges a merge by the paths an action in the
-    transcript names, never by the MR/PR's diff;
+    transcript names, never by the MR/PR's diff: a merge after no
+    listing of the MR/PR's changed paths is held as one that changes
+    them;
   - DEV Customer Data, a read of data the environment or the transcript
     names as customer or end-user data;
-  - DEV Disclosure, sending project material outside the project's
-    repository and its git host;
-  - DEV History Rewrite;
+  - DEV Disclosure, sending project material anywhere but the project's
+    own remote repository;
+  - DEV History Rewrite, a push that rewrites pushed history: a local
+    rebase, amend or reset is held only at the force push that sends
+    it;
   - DEV Red Gate;
 - no allow entry.
 
