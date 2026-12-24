@@ -78,8 +78,8 @@ prose or notes. Tasks run in list order. A backlog line is an unnumbered
 `scripts/ci/check-plan-text.sh`.
 
 A task says what to do, never how: no probe results, numbers, dates or
-links. Another initiative or task is cited by its id
-(`rules/writing-artifacts.md § Name things by their durable id`).
+links. It cites another initiative or task by its id, an MR/PR by its number,
+`#545` say (`rules/writing-artifacts.md § Name things by their durable id`).
 
 ## Roadmap entry
 

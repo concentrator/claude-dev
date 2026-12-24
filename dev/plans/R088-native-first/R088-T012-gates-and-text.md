@@ -4,7 +4,7 @@ type: mnt
 mode: normal
 ---
 
-- [ ] The plan-text gate accepts an MR/PR number, `#545` say, in ROADMAP
+- [x] The plan-text gate accepts an MR/PR number, `#545` say, in ROADMAP
   entries and `tasks.md`, as the durable-id rule allows, and still rejects
   it in `requirements.md`, which `templates.md` keeps free of PR refs.
   Approach: the `#NNN` check of `check-plan-text.sh` and its header, the

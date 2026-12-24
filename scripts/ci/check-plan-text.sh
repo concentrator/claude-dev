@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Tier-1 plan-text gate on the plan files a branch changes, archive excluded:
 # ROADMAP entries, requirements.md, tasks.md and branch plans stay short and
-# stable (skills/dev/templates.md). Fails on links, ISO dates, #NNN refs,
-# commit hashes, ids of another initiative in requirements.md (ROADMAP and
-# tasks.md cite them by id), oversize entries, an added *.findings.md, and a
+# stable (skills/dev/templates.md). Fails on links, ISO dates, commit hashes,
+# #NNN refs and ids of another initiative in requirements.md (ROADMAP and
+# tasks.md cite both), oversize entries, an added *.findings.md, and a
 # normal plan's report entry over one line. A plan whose header lacks
 # `mode: normal` also takes the strict checks: a report checkbox without an
 # Evidence: line, a plan without its task report, an added plan without
@@ -31,7 +31,7 @@ scan() {
     function check(n, s,   t, id) {
       if (s ~ /https?:\/\// || s ~ /\]\(/) bad(n, "link", s)
       if (s ~ /20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) bad(n, "date", s)
-      if (s ~ /(^|[^A-Za-z0-9&])#[0-9]+/) bad(n, "#NNN ref", s)
+      if (mode == "req" && s ~ /(^|[^A-Za-z0-9&])#[0-9]+/) bad(n, "#NNN ref", s)
       t = s
       while (match(t, /[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]+/)) {
         id = substr(t, RSTART, RLENGTH)
