@@ -55,6 +55,6 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
 
 ### R088-T013
 
-- The weekly audit of `MAINTENANCE.md § Weekly audit` has a prompt but no scheduled routine, so outcome 11 is unmet.
+- The weekly audit of `MAINTENANCE.md § Weekly audit` has a prompt but no scheduled routine, so outcome 11 is unmet. The runner creates it with `/schedule` once the user confirms its prompt, day and time.
 - No command starts a remote runner, and `supervisor-runbook.md` Variant B omits pulling the host's `~/.claude` first.
 - `run.md § Boundary verification` names no listing of an MR/PR's changed paths before the merge, which the DEV Instruction Change entry holds a merge without.
