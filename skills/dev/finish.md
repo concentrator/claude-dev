@@ -69,7 +69,7 @@ discarded, or open awaiting the decision.
 
 Detect the merge via the declared state-check command
 (`companions/toolchain.md § State check`; no declared host → confirm
-the merge with the user), then:
+the merge with the user through the AskUserQuestion tool), then:
 
 1. Sync the default branch. When `git status --porcelain` prints
    nothing, `git checkout <default>`, then `git pull`. Otherwise stay on

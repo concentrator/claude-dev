@@ -16,7 +16,7 @@ mode: normal
   § 3 step 1, `batch.md § Per-branch close` and § Batch close 3,
   `declarations.md § Declared commands`, `branch-plan.md § Commit cadence`
   1, then the full-tier fields of `report-template.md`.
-- [ ] (sonnet) The remaining plain-text asks go through the AskUserQuestion
+- [x] (sonnet) The remaining plain-text asks go through the AskUserQuestion
   tool, as `brainstorm.md` step 3 does: brainstorm's approach choice,
   start's clarifying and quality-baseline questions, finish's merge
   confirmation with no declared host. Approach: `brainstorm.md` step 4,

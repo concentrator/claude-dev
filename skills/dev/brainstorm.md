@@ -18,7 +18,8 @@ act of `plan.md § Directory conventions`. The discovery method behind
    criteria. Stop when you could write the
    acceptance criteria.
 4. **Approaches** - only when the user asks for options: 2–3 with
-   trade-offs, recommendation first.
+   trade-offs, recommendation first, the choice asked through the
+   AskUserQuestion tool.
 5. **Draft** - pick the next free `R<NNN>` id, create the branch
    (`plan.md § Where plans live in git`), then draft: requirements
    sections per `templates.md § Per-initiative`, `## Design` last: the
