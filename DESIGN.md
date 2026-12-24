@@ -105,7 +105,8 @@ machine only through `install-dev.sh`):
   § Closing routine`); they are enumerated there and nowhere else.
 
 PreToolUse hooks guard ahead of both tiers: no trunk writes, commits
-or pushes, force pushes nowhere, no `checkout`/`switch` into a branch
+or pushes, force pushes nowhere, no push of an outgoing commit carrying
+a `Claude-Session` trailer, no `checkout`/`switch` into a branch
 named as a default branch with uncommitted tracked work, no discard of
 tracked work that neither `git stash pop` nor the reflog brings back,
 no secrets into tracked files or commits (the secrets guard fails
