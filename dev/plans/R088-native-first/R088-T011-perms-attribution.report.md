@@ -4,3 +4,8 @@
 - Item 3: `preflight-permissions.test.sh` sat at the 300-line cap too, so its partial-template case moved to `preflight-permissions-toolchain.test.sh`, which reads the declared set's other source, to make room for case 6c.
 - Item 5: what a push sends is read as each refspec's source, else HEAD, so a `--all`, `--mirror` or `--tags` push is judged by HEAD alone; the test is `dev-trailer-guard.test.sh`, `dev-push-guard.test.sh` holding the force and trunk rules.
 - Item 6: DEV Customer Data splits off DEV Disclosure, the always-ask list already naming `customer data or disclosure`, so `declarations.md § Supervisor bounds` keeps its text; the environment entry names the `dev` skill's load and a prompt naming a branch plan as what shows a DEV run.
+
+## Review
+
+- [ ] Item 6: `claude auto-mode critique` has not judged the new entries, the user tier still holding the earlier ones - skills/dev/companions/auto-mode.template.json:1
+- [ ] Item 6: the list of soft_deny entries does not name DEV Disclosure - README.md:93
