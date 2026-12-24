@@ -66,8 +66,7 @@ file's loop, `doc`/`test`/`mnt` run this alone:
    report) written first, since the plan-text gate scans them; then
    the fast tier green over the tree as the commit will carry it: lint
    plus the declared scoped subset (`companions/declarations.md
-   § Declared commands`); the full suite runs once at close
-   (`finish.md`).
+   § Declared commands`, which also says where the full tier runs).
 2. **Docs** - none in this commit: every doc the branch ships -
    `<docs>` with its index, the CHANGELOG `## [Unreleased]` entry under
    `release-routine: yes`, `README.md` for new public surface - is the

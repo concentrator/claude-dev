@@ -10,7 +10,7 @@ mode: normal
   Approach: the `#NNN` check of `check-plan-text.sh` and its header, the
   accept and expect cases in its test, then the cite-by-id sentence of
   `templates.md § Per-initiative tasks.md`.
-- [ ] The full tier runs once per change, as CI on its MR/PR: a close or a
+- [x] The full tier runs once per change, as CI on its MR/PR: a close or a
   batch close runs no local `Test (full)`, and a project with no `CI wait:`
   line runs it locally once at close instead. Approach: `finish.md § 1` and
   § 3 step 1, `batch.md § Per-branch close` and § Batch close 3,

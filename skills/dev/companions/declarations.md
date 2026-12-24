@@ -36,10 +36,11 @@ the single source the run reads:
 The test declaration is tiered, and both tiers include lint.
 `Test (fast)` - lint plus a scoped subset of the suite (the tests
 covering the area a commit touches) - runs per commit; `Test (full)` -
-lint plus the whole suite - runs once at branch close
-(`finish.md § 1`), and CI on the MR/PR is the authority. A single
-`Test:` declaration serves as both tiers; a project with no scoped
-subset declares fast as lint only.
+lint plus the whole suite - runs once per change, as CI on its MR/PR,
+which is the authority; a project with no `CI wait:` line runs it
+locally once at close instead (`finish.md § 1`, `batch.md § Batch
+close` 3). A single `Test:` declaration serves as both tiers; a project
+with no scoped subset declares fast as lint only.
 
 Declare it once; `migrate` backfills it if absent (absent-host fallback:
 `finish § 3`).

@@ -39,7 +39,7 @@ branch with a `probe` claim never being small. The doc-writer pass
 (`run.md § Close` 3), the mandatory final commit and a green fast tier
 hold regardless of size; the branch then merges into
 `batch/R<NNN>-B<NNN>` in place of `run.md § Close` 5's task-scope
-step, and the full suite runs at § Batch close.
+step, and the full tier runs once for the batch (§ Batch close 3).
 
 ## Batch close
 
@@ -56,7 +56,9 @@ When the last member is merged into the batch branch:
    whose code it changes, the last in batch order when it changes
    several. Each member with entries then takes one fresh implementer,
    in batch order, which commits them as `run.md § Close` 2 does.
-3. Run `Test (full)` - the batch's one full local run; red → halt.
+3. The full tier is CI's, on the batch MR/PR
+   (`companions/declarations.md § Declared commands`). A project with no
+   `CI wait:` line runs `Test (full)` here instead, once; red → halt.
 4. Mark member-task checkboxes as commits on `batch/R<NNN>-B<NNN>`
    before the MR/PR (marks per `branch-plan.md § Closing routine`).
 
