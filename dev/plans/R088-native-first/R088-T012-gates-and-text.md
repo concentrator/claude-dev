@@ -41,7 +41,7 @@ mode: normal
   moves that lose work; the secrets guard secret-shaped content entering a
   tracked file or a commit. Approach: beside the hook table of `README.md
   § Installing the toolset elsewhere`, from each hook's header comment.
-- [ ] Complete the branch: cleanup (stale/temp data), mark plan complete,
+- [x] Complete the branch: cleanup (stale/temp data), mark plan complete,
   mark the task `[x]` in the R's `tasks.md` plus any release-plan entry,
   delete the `### R088-T012` backlog block, commit, the resolved task report
   included. (Batch members: the task mark rides the
