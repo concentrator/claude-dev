@@ -6,3 +6,4 @@
 ## Review
 
 - [ ] Item 2: the pre-push hook still runs every test suite locally right before CI does - .githooks/pre-push
+- [ ] Item 6: prose past § Contents still runs inline enumerations, § DEV artifacts among them, outside the opening and rows the item names - README.md
