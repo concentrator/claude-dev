@@ -14,9 +14,10 @@ supervision.
 - Bookkeeping marks landed in the closing commits (`branch-plan.md
   § Closing routine`; untracked: `companions/untracked-claude.md`).
 - Close review per `branch-plan.md § Closing routine`.
-- Fresh `Test (full)` green (`companions/declarations.md § Declared
-  commands`) - the branch's one full local run; failing → stop and
-  report.
+- `Test (fast)` green on the last commit; the full tier is CI's, on the
+  MR/PR § 3 opens (`companions/declarations.md § Declared commands`). A
+  project with no `CI wait:` line runs `Test (full)` here instead, once;
+  failing → stop and report.
 
 ## 2. Report outcome
 
@@ -30,11 +31,11 @@ uncommitted) to its decision. `/dev ship` enters it directly; on the
 default branch, or with uncommitted changes, it stops with an error
 naming that condition.
 
-1. Gate: the declared `Test (fast)` and `Test (full)` commands, the
-   fast tier carrying the gates an install appends (`start.md § 4`) -
-   already satisfied by the last commit's fast run and a § 1 full run,
-   with no commit after them. CI on the MR/PR is the authority; a local
-   failure stops Ship and is reported.
+1. Gate: the declared `Test (fast)` command, carrying the gates an
+   install appends (`start.md § 4`) - already satisfied by the last
+   commit's fast run. A project with no `CI wait:` line gates on
+   `Test (full)` too, already satisfied by a § 1 run with no commit
+   after it. A failure stops Ship and is reported.
 2. `git push -u origin <branch>`, then open a CI-gated MR/PR via the
    declared change-request command, unasked (`companions/declarations.md
    § Declared commands`; no declared host → push and print the URL).
@@ -45,8 +46,9 @@ naming that condition.
 4. **Verify** - a distinct, blocking step, never folded into the
    decision or glossed past: run the action the diff content calls for
    and show the results. Code → run it live; rules or process prose →
-   dry-run the changed rule against a real case; tests → the suite run
-   is the verification; data or config → run the work product.
+   dry-run the changed rule against a real case; tests → the full
+   tier's one run is the verification; data or config → run the work
+   product.
 5. **Decision** - the merging seat merges or discards, on the MR/PR
    number, its pipeline state and the verify's results; the user's
    decision is asked through the AskUserQuestion tool:
@@ -67,7 +69,7 @@ discarded, or open awaiting the decision.
 
 Detect the merge via the declared state-check command
 (`companions/toolchain.md § State check`; no declared host → confirm
-the merge with the user), then:
+the merge with the user through the AskUserQuestion tool), then:
 
 1. Sync the default branch. When `git status --porcelain` prints
    nothing, `git checkout <default>`, then `git pull`. Otherwise stay on

@@ -7,11 +7,11 @@ Bootstrap, delivery and protection mechanics live in § 5 Commit.
 
 ## 1. Requirements
 
-The user supplies a description; ask 1–3 clarifying questions, create
-`.claude/` if absent, then write `.claude/REQUIREMENTS.md` per
-`templates.md § Foundational` and **block on user approval**
-(`approved:` gate as `migrate.md § 2`). Seed file not committed;
-`REQUIREMENTS.md` is the spec.
+The user supplies a description; ask 1–3 clarifying questions through the
+AskUserQuestion tool, create `.claude/` if absent, then write
+`.claude/REQUIREMENTS.md` per `templates.md § Foundational` and **block on
+user approval** (`approved:` gate as `migrate.md § 2`). Seed file not
+committed; `REQUIREMENTS.md` is the spec.
 
 ## 2. Design
 
@@ -59,13 +59,14 @@ granularity and a one-line pointer to the index in `§ Conventions`
 ## 4. Quality infrastructure
 
 Set up the `migrate.md § 5` baseline (lint + smoke test + CI on every
-MR/PR; deferral key included), asking before each item. Offer the
-shipped Tier-1 checks `install-dev.sh --project` placed under
-`.claude/scripts/` (checks in `ci/`, self-tests in `test/`), wired
-into that CI; the batch-tags gate enforces via a local pre-push
-hook - its CI run only reports a skip. Document run commands in
-`CLAUDE.md`, the wait on the CI just wired as the `CI wait:` line of
-`§ Agent toolchain` (`companions/declarations.md § Declared commands`).
+MR/PR; deferral key included), asking through the AskUserQuestion tool
+before each item. Offer the shipped Tier-1 checks `install-dev.sh
+--project` placed under `.claude/scripts/` (checks in `ci/`, self-tests
+in `test/`), wired into that CI; the batch-tags gate enforces via a
+local pre-push hook - its CI run only reports a skip. Document run
+commands in `CLAUDE.md`, the wait on the CI just wired as the `CI wait:`
+line of `§ Agent toolchain` (`companions/declarations.md § Declared
+commands`).
 An `install-dev.sh --project` install into a git repo appended the
 plan-text gate (`check-plan-text.sh`), then the code-size gate
 (`check-code-size.sh`), to the `Test (fast):` line, else the `Test:`

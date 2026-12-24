@@ -52,6 +52,8 @@ accept() { # description, file under dev/plans, content: the check passes
 }
 accept "foreign id in tasks.md passes" "$OWN-x/tasks.md" "  Builds on R000-T002 and R-083."
 accept "foreign id in ROADMAP passes"  "ROADMAP.md"      "  Builds on R000-T002 and R-083."
+accept "MR/PR number in tasks.md passes" "$OWN-x/tasks.md" "  Follows #545."
+accept "MR/PR number in ROADMAP passes"  "ROADMAP.md"      "  Follows #545."
 expect "long task entry caught" "$OWN-x/tasks.md" "$(printf -- '- [ ] **%s-T002 [mnt]**: a\n  b\n  c\n  d' "$OWN")" "entry over 3 lines"
 expect "wrapped backlog paragraph caught" "$OWN-x/tasks.md" "$(printf '\nBacklog: a note\nwrapped onto a second line.')" "tasks.md:5: backlog line over 1 line"
 expect "wrapped backlog bullet caught" "$OWN-x/tasks.md" "$(printf '\n- a backlog note\n  wrapped under its bullet.')" "tasks.md:5: backlog line over 1 line"

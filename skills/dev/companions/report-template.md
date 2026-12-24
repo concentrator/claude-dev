@@ -10,7 +10,7 @@ as a skipped step.
 
 batch-branch: batch/R<NNN>-B<NNN>
 base: <default branch>@<sha at pre-flight>
-state: <branches merged>/<branches planned>, full tier <green|red>
+state: <branches merged>/<branches planned>, full tier <on CI | green | red>
 
 ## Branches
 
@@ -27,7 +27,8 @@ state: <branches merged>/<branches planned>, full tier <green|red>
   semantic conflicts, duplicated helpers, divergent conventions -
   each + resolution; findings in folded branches attributed per branch>
 - fixes applied on batch branch: <shas + one-liners, or "none">
-- full tier after fixes: <results>
+- full tier: <"on CI", or the local run's results where the project
+  declares no `CI wait:` line (`batch.md § Batch close` 3)>
 
 ## Docs coherence
 

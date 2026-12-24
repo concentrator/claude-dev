@@ -2,7 +2,7 @@
 # Test-suite aggregator: run every scripts/test/*.test.sh, aggregate, fail if
 # any fails. Complements scripts/ci/run-all.sh (the mechanical gate) so a
 # regression in a gate's or hook's own logic is caught. Run by
-# .github/workflows/ci.yml and the .githooks/pre-push hook.
+# .github/workflows/ci.yml.
 set -uo pipefail
 # Never inherit a git environment - see scripts/test/isolation.test.sh.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE

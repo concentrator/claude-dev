@@ -7,24 +7,78 @@ spec-driven development workflow, each part listed under § Contents.
 
 | Path | Role |
 |---|---|
-| `README.md` | This file: what the repo is, how to set it up, how the workflow runs |
+| `README.md` | This file, its subjects listed below |
 | `dev-instructions.md` | Global operating instructions; the installer ships it and `@import`s it from the target's `CLAUDE.md`, so it loads every session |
 | `writing.md` | Universal writing conventions; the installer ships it and `@import`s it from the target's `CLAUDE.md` as it does `dev-instructions.md` |
-| `.claude/settings.json` | Project-tier Claude Code config: the push deny carve-out, branch-push allows, durable tool allows, model override, `autoCompactEnabled` and `autoCompactWindow` |
-| `.claude/CLAUDE.md` | This repository's own instructions: its `## Agent toolchain`, `## Supervision` and `## Layout` declarations |
+| `.claude/settings.json` | Project-tier Claude Code config, its settings listed below |
+| `.claude/CLAUDE.md` | This repository's own instructions, its declarations, listed below |
 | `rules/` | Path-scoped convention rules, one file per concern; `LAYOUT.md` lists each, and § Installing the toolset elsewhere names the ones the installer ships |
-| `skills/` | Invocable capabilities - `dev/` is the /dev router + its mode-file companions (the DEV toolset); beside it the bundled dependency skills the installer ships, and this repository's own runbooks - `worker-host/` for the worker host, which a global install ships, and `dogfooding/` for a dogfood run of the toolset, which no install ships ([`install-dev.sh` `BUNDLED`](scripts/install-dev.sh)); `LAYOUT.md` marks each |
-| `agents/` | Subagent definitions for the seats of `/dev run`, one per seat the run dispatches (the roster: `skills/dev/run.md § Seats`): each declares the seat's tools and, where it sets one, its model, and is the seat's one contract - `## Inputs`, `## Steps`, `## Outputs` - and a dispatch passes only the values its `## Inputs` names |
+| `skills/` | Invocable capabilities, by kind in the list below; `LAYOUT.md` marks each |
+| `agents/` | Subagent definitions for the seats of `/dev run`, one per seat the run dispatches (the roster: `skills/dev/run.md § Seats`); the list below gives what each holds |
 | `hooks/` | The Claude Code hooks the installer registers in the target's `settings.json` - the PreToolUse guards and the session-lifecycle hooks - and the helpers they call; `LAYOUT.md` lists each hook with the event it runs on |
 | `scripts/` | The Tier-1 gate - `ci/` the mechanical checks and `test/` the script tests, each behind a `run-all.sh`, which CI runs on every pull request (`DESIGN.md § Self-enforcement`) - and the standalone scripts beside it; `LAYOUT.md` lists each script with what it does, and `skills/worker-host/` documents the worker-host ones |
-| `.github/`, `.githooks/`, `.gitignore` | The CI gate on pull requests, its advisory local pre-push mirror, and the ignore rules for local overrides, the machine-local project tier, OS files, secrets and bytecode |
+| `.github/` | The CI gate on pull requests |
+| `.githooks/` | The advisory local pre-push gate, running the CI gate's mechanical checks |
+| `.gitignore` | The ignore rules, by what they cover in the list below |
 | `.env.example` | Template for the worker-host tokens; `.env` itself is never tracked |
 | `REQUIREMENTS.md` | What this environment is for and how success is judged |
 | `DESIGN.md` | Architecture, self-hosting layout |
 | `LAYOUT.md` | The repository's actual tree - the layout file `.claude/CLAUDE.md § Layout` declares; `scripts/ci/check-stray.sh` checks every tracked top-level entry against it |
-| `MAINTENANCE.md` | The Tier-2 AI review's concerns (`§ Tier-2 AI review`), the time-based sanity routine (`§ Routine`), and this repository's backlog (`§ Backlog`) with the prompt of the weekly cloud routine that audits the repository against Claude Code's current defaults and docs and proposes each new finding as a backlog line, in a pull request it opens and leaves unmerged ([`§ Weekly audit`](MAINTENANCE.md#weekly-audit)) |
-| `dev/` | This repo's own DEV artifacts: `plans/` (the roadmap index, per-initiative `R<NNN>-<slug>/` dirs, `archive/` for closed initiatives) |
+| `MAINTENANCE.md` | The repository's upkeep, its sections listed below |
+| `dev/` | This repo's own DEV artifacts, under `plans/`, listed below |
 | `docs/` | The docs tree: `reports/` holds the probe reports a README claim cites |
+
+What the rows above leave to a list:
+
+- `README.md`:
+  - what the repo is
+  - how to set it up
+  - how the workflow runs
+- `.claude/settings.json`:
+  - the push deny carve-out
+  - branch-push allows
+  - durable tool allows
+  - the model override
+  - `autoCompactEnabled`
+  - `autoCompactWindow`
+- `.claude/CLAUDE.md`:
+  - `## Agent toolchain`
+  - `## Supervision`
+  - `## Layout`
+- `skills/`:
+  - `dev/`, the DEV toolset: the `/dev` router and its mode-file
+    companions
+  - the bundled dependency skills the installer ships
+    ([`install-dev.sh` `BUNDLED`](scripts/install-dev.sh))
+  - `worker-host/`, this repository's runbook for the worker host, which
+    a global install ships
+  - `dogfooding/`, this repository's runbook for a dogfood run of the
+    toolset, which no install ships
+- `agents/`, in each definition:
+  - the seat's tools
+  - the seat's model, where the definition sets one
+  - the seat's one contract, in three sections:
+    - `## Inputs`, naming the only values a dispatch passes
+    - `## Steps`
+    - `## Outputs`
+- `.gitignore`:
+  - local overrides
+  - the machine-local project tier
+  - OS files
+  - secrets
+  - bytecode
+- `MAINTENANCE.md`:
+  - `§ Tier-2 AI review`: that review's concerns
+  - `§ Routine`: the time-based sanity routine
+  - [`§ Weekly audit`](MAINTENANCE.md#weekly-audit): the prompt of the
+    weekly cloud routine that audits the repository against Claude
+    Code's current defaults and docs; it proposes each new finding as a
+    backlog line, in a pull request it opens and leaves unmerged
+  - `§ Backlog`: this repository's backlog
+- `dev/plans/`:
+  - the roadmap index
+  - `R<NNN>-<slug>/`, one directory per initiative
+  - `archive/`, for closed initiatives
 
 ## Workflow
 
@@ -250,8 +304,8 @@ layout`.
    which copies the toolset into `~/.claude` (§ Installing the toolset
    elsewhere).
 3. Arm the advisory local gate: `git config core.hooksPath .githooks`,
-   once per clone, so `.githooks/pre-push` runs Tier-1 - the checks and
-   the test suites - before a push leaves the machine.
+   once per clone, so `.githooks/pre-push` runs the Tier-1 mechanical
+   checks before a push leaves the machine; the test suites run in CI.
 4. For each skill you keep in its own repository, clone that
    repository and link the skill's directory into `~/.claude/skills/`:
    `ln -s <clone>/<skill-dir> ~/.claude/skills/<name>`.
@@ -366,6 +420,39 @@ hook's entry, or to add a missing `attribution` key
 | `dev-secrets-guard.sh` | PreToolUse | `Write\|Edit\|NotebookEdit` and `Bash` |
 | `dev-branch-state.sh` | UserPromptSubmit | none |
 | `dev-session-brief.sh` | SessionStart | `compact\|resume\|clear\|startup` |
+
+Each PreToolUse guard denies these tool calls before they run:
+
+- `dev-branch-guard.sh`, judging the repository the call targets, not
+  the session's directory, blocks:
+  - on the default branch:
+    - a file write, unless the path is gitignored
+    - a commit
+  - a push landing on the default branch, from any branch
+  - a push that is:
+    - a force push: `-f`, `--force`, `--force-with-lease` or a
+      `+<refspec>`
+    - one sending a commit that no remote-tracking ref holds and that
+      carries a `Claude-Session` trailer
+  - a move that loses work:
+    - a `git checkout` or `git switch` into the default branch while
+      tracked files have uncommitted changes, or one creating a branch
+      under its name
+    - `git reset` with `--hard`, `--merge` or `--keep`
+    - `git stash drop` and `git stash clear`
+    - a `git checkout` or `git restore` of the whole tree, such as
+      `git restore .`; one naming its paths passes
+- `dev-secrets-guard.sh` blocks secret-shaped content, as
+  `secret-patterns.sh` defines it, except on a line marked
+  `secrets-guard: allow`:
+  - a file write carrying it to a path that is not gitignored
+  - a `git add` while any unstaged change or any untracked file that is
+    not gitignored carries it, whichever paths the command names
+  - a `git commit` whose staged additions or command text carry it, `-a`
+    adding the unstaged changes
+
+([`dev-branch-guard.sh`](hooks/dev-branch-guard.sh),
+[`dev-secrets-guard.sh`](hooks/dev-secrets-guard.sh)).
 
 On a global and a `--project` install alike, the installer writes the
 `attribution` setting with `commit` and `pr` empty and `sessionUrl`

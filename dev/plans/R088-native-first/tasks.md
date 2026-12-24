@@ -43,23 +43,18 @@ Why: rules that override Claude Code's defaults cost turns, dispatches and token
   `CLAUDE.local.md` and the CI-wait `sleep`, the pre-flight under `auto`, the
   `autoMode` entries, a gate on session trailers, the `attribution` setting.
 
-- [ ] **R088-T012 [mnt]**: gates and remaining text - MR/PR numbers in plan
+- [x] **R088-T012 [mnt]**: gates and remaining text - MR/PR numbers in plan
   text, one full test run, asks through AskUserQuestion, `Agent(...)`
   examples, the batch-close queue, the README.
 
+- [ ] **R088-T013 [mnt]**: the weekly audit routine runs from its prompt in
+  `MAINTENANCE.md`, a remote runner starts by a documented command, and the
+  boundary verification lists an MR/PR's changed paths before the merge.
+
 ## Backlog
 
-### R088-T012
+### R088-T013
 
-- The durable-id rule allows citing an MR/PR number, but the plan-text gate still rejects `#NNN` in ROADMAP and `tasks.md`.
-- The full test tier runs locally right before CI runs it.
-- Brainstorm's approach choice, start's clarifying and quality questions, and finish's no-host merge confirmation still ask in plain text, not through AskUserQuestion.
-- The dispatching-parallel-agents skill still shows `Task(...)` examples; the tool is Agent.
-- `run.md § Batch close` 2 queues judgment calls without naming where.
-- The README keeps inline comma-runs the docs gate did not list: its opening and several layout rows.
-- The README no longer says what the guards block.
-
-### Unassigned
-
+- The weekly audit of `MAINTENANCE.md § Weekly audit` has a prompt but no scheduled routine, so outcome 11 is unmet.
 - No command starts a remote runner, and `supervisor-runbook.md` Variant B omits pulling the host's `~/.claude` first.
 - `run.md § Boundary verification` names no listing of an MR/PR's changed paths before the merge, which the DEV Instruction Change entry holds a merge without.

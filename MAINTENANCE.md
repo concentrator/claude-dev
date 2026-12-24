@@ -156,7 +156,8 @@ The concern also judges these pairs, which no row expresses:
   the toolset elsewhere`, and `scripts/test/install-dev.test.sh`,
   `install-dev-minimal.test.sh` and `install-dev-manifest.test.sh`, which
   assert the copied sets.
-- What a `hooks/` guard blocks: `DESIGN.md § Self-enforcement`.
+- What a `hooks/` guard blocks: `DESIGN.md § Self-enforcement`,
+  `README.md § Installing the toolset elsewhere`.
 - The planning layout or an id or naming convention: `README.md`,
   `REQUIREMENTS.md § Planning discipline`, `DESIGN.md`, and every
   `skills/dev/` file stating the convention (`plan.md`, `layout.md`,

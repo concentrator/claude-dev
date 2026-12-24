@@ -70,9 +70,9 @@ Two tiers gate every change into `main` (Claude Code hooks reach a
 machine only through `install-dev.sh`):
 
 - **Tier-1 - mechanical CI.** `scripts/ci/*.sh`, and the script tests in
-  `scripts/test/`, run in `.github/workflows/ci.yml` on
-  `pull_request` and locally in the advisory `.githooks/pre-push` via
-  `core.hooksPath`; either failing blocks the push or the merge. Each
+  `scripts/test/`, run in `.github/workflows/ci.yml` on `pull_request`,
+  a failure blocking the merge; the advisory `.githooks/pre-push` runs
+  `scripts/ci/` alone, via `core.hooksPath`, before a push. Each
   `check-*.sh` hard-fails a PR on one kind of break:
   - `check-caps.sh` - a cap violation;
   - `check-stray.sh` - a stray top-level file;
