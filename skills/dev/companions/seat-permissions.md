@@ -31,7 +31,9 @@ blanket `Bash(*)`, a wildcarded interpreter such as `Bash(python*)`,
 package-manager run commands, and every `Agent` and `Monitor` rule -
 and routes a command no rule matches to its classifier. A rule set the
 mode drops is neither declared nor checked, so the set carries none of
-those. The set splits by enforcement rather than by seat.
+those, and under auto a tier's `Bash(*)` covers no declared rule: a rule
+it alone carried, in any tier, reports `missing`. The set splits by
+enforcement rather than by seat.
 
 - The **mode-independent set** binds in every permission mode.
 - The **Bash prefix set** binds in every mode as well, auto keeping

@@ -15,7 +15,7 @@ mode: normal
   § Merge order`'s retry. Approach: `auto-permissions.template.json`, then
   its row in `seat-permissions.md § Bash prefix set`; this repository's
   pre-flight then reports the rule missing until the user's `--apply`.
-- [ ] Under `--runner-mode auto` a tier's `Bash(*)`, which auto drops, covers
+- [x] Under `--runner-mode auto` a tier's `Bash(*)`, which auto drops, covers
   no declared rule, so a rule it alone carried reports `missing`, in any
   tier. Approach: `covers` or `tier_of` in `preflight-permissions.sh`, kept
   within the 300-line cap `check-code-size.sh` holds it at; a case beside

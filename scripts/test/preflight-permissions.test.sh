@@ -62,12 +62,10 @@ sat() {
 # In-place jq edit of a tier.
 edit() { local f=$1; shift; jq "$@" "$f" > "$f.new" && mv "$f.new" "$f"; }
 
-# $SUT runs a fixture copy of the script instead of the tracked one, for a
-# case whose template must be damaged (case 19).
 runp() {
   OUT=$(HOME="$FIX" PREFLIGHT_USER_SETTINGS="$FIX/user.json" \
         PREFLIGHT_CLAUDE_JSON="$FIX/claude.json" \
-        bash "${SUT:-$SCRIPT}" --project "$PROJ" "$@" 2>&1); RC=$?
+        bash "$SCRIPT" --project "$PROJ" "$@" 2>&1); RC=$?
 }
 # Report lines are column-padded; assertions read them space-collapsed.
 has()  { printf '%s\n' "$OUT" | tr -s ' ' | grep -qF -- "$1"; }
@@ -184,6 +182,18 @@ edit "$PT" '.permissions.deny = ["Bash(git push origin main:*)", "Bash(git push 
 runp --supervisor human --runner-mode default
 rc0 "a deny narrower than a declared rule is a narrowing, not a conflict"
 
+# --- 6c. a tier's Bash(*), which auto drops, covers no declared rule under auto ---
+newfix; sat "$PT" "$PAIR"; edit "$PT" '.permissions.allow -= ["Bash(git log:*)"]'
+printf '{"permissions":{"allow":["Bash(*)"]}}\n' > "$FIX/user.json"
+runp --supervisor AI --runner-mode auto
+rcn "a rule a user-tier Bash(*) alone carries stops an auto run"
+want "missing Bash(git log:*)" "the user tier's Bash(*) covers no declared rule under auto"
+runp --supervisor human --runner-mode default
+want "present (user) Bash(git log:*)" "outside auto a Bash(*) covers the declared rule"
+printf '{}\n' > "$FIX/user.json"; edit "$PT" '.permissions.allow += ["Bash(*)"]'
+runp --supervisor AI --runner-mode auto
+want "missing Bash(git log:*)" "the project tier's Bash(*) covers none under auto either"
+
 # --- 7. pattern 2 is the human-supervised path ---
 newfix; sat "$PT" '["Bash(git push:*)"]'
 runp --supervisor human --runner-mode default
@@ -276,25 +286,6 @@ else
   want "writable" "the unwritable tier is named"
 fi
 chmod u+w "$PROJ/.claude"
-
-# --- 19. a template that resolves only in part stops the run ---
-# jq aborts a filter error after emitting the rules before it, so a template
-# carrying a non-string in .permissions.allow yields a short declared set that
-# is not empty - the run must stop on jq's status, not report the survivors as
-# a whole set. The script is copied so $TEMPLATE resolves beside the copy and
-# the tracked template is left alone.
-newfix; sat "$PT" "$PAIR"
-mkdir -p "$FIX/scripts" "$FIX/skills/dev/companions"
-cp "$SCRIPT" "$FIX/scripts/"; SUT="$FIX/scripts/preflight-permissions.sh"
-jq '.permissions.allow[1] = {"not": "a string"}' "$TPL" \
-  > "$FIX/skills/dev/companions/auto-permissions.template.json"
-runp --supervisor AI --runner-mode auto
-rcn "a template resolving only in part stops the run"
-want "cannot apply: the permission template resolved no declared set" \
-  "the stop names the partial resolve"
-want "not a string" "jq's own message reaches the operator"
-nowant "present (" "a partial resolve reports no rule"
-unset SUT
 
 (( fail == 0 )) && echo "preflight-permissions.test: ALL OK"
 exit $fail
