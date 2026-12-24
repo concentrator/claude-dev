@@ -18,7 +18,7 @@ spec-driven development workflow, each part listed under § Contents.
 | `hooks/` | The Claude Code hooks the installer registers in the target's `settings.json` - the PreToolUse guards and the session-lifecycle hooks - and the helpers they call; `LAYOUT.md` lists each hook with the event it runs on |
 | `scripts/` | The Tier-1 gate - `ci/` the mechanical checks and `test/` the script tests, each behind a `run-all.sh`, which CI runs on every pull request (`DESIGN.md § Self-enforcement`) - and the standalone scripts beside it; `LAYOUT.md` lists each script with what it does, and `skills/worker-host/` documents the worker-host ones |
 | `.github/` | The CI gate on pull requests |
-| `.githooks/` | The CI gate's advisory local pre-push mirror |
+| `.githooks/` | The advisory local pre-push gate, running the CI gate's mechanical checks |
 | `.gitignore` | The ignore rules, by what they cover in the list below |
 | `.env.example` | Template for the worker-host tokens; `.env` itself is never tracked |
 | `REQUIREMENTS.md` | What this environment is for and how success is judged |
@@ -304,8 +304,8 @@ layout`.
    which copies the toolset into `~/.claude` (§ Installing the toolset
    elsewhere).
 3. Arm the advisory local gate: `git config core.hooksPath .githooks`,
-   once per clone, so `.githooks/pre-push` runs Tier-1 - the checks and
-   the test suites - before a push leaves the machine.
+   once per clone, so `.githooks/pre-push` runs the Tier-1 mechanical
+   checks before a push leaves the machine; the test suites run in CI.
 4. For each skill you keep in its own repository, clone that
    repository and link the skill's directory into `~/.claude/skills/`:
    `ln -s <clone>/<skill-dir> ~/.claude/skills/<name>`.
