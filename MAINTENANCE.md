@@ -199,3 +199,22 @@ Audit this repository - the DEV toolset, which its installer copies into
 
 Findings of the weekly audit not yet taken into a plan, one line each:
 `- <path>: <finding> (<documentation source>)`.
+
+- skills/dev/companions/seat-permissions.md: § Mode-independent set says `bypassPermissions` discards deny rules; deny rules block in every mode, that one included (code.claude.com/docs/en/permission-modes)
+- skills/dev/companions/supervisor-runbook.md: § Modes by seat gives the same wrong reason for barring `bypassPermissions` (code.claude.com/docs/en/permission-modes)
+- skills/dev/companions/supervisor-runbook.md: § Modes by seat says prefix rules cannot match pipelines and compound shell; Claude Code splits a compound command and matches each subcommand (code.claude.com/docs/en/permissions § Compound commands)
+- skills/dev/companions/seat-permissions.md: § Prompt classes and the `Bash(cd:*)` note say no prefix rule matches inside a compound command; each subcommand is matched, and a `cd` within the working directory is read-only and needs no rule (code.claude.com/docs/en/permissions § Compound commands, § Read-only commands)
+- agents/dev-implementer.md: says `set -a && source .env && node ...` prompts because `Bash(node:*)` cannot match a compound command; the `node` part does match, and the parts no rule allows cause the prompt (code.claude.com/docs/en/permissions § Compound commands)
+- skills/dev/companions/supervisor-runbook.md: the wait recipe says a bare foreground `sleep` is blocked; a long `sleep` now runs and moves to the background at its timeout (code.claude.com/docs/en/changelog, 2.1.349)
+- skills/dev/companions/supervisor-runbook.md: § Remote Control names the setting `autoUploadSessions`, which no documentation page or release note describes (code.claude.com/docs/en/settings-reference)
+- skills/dev/companions/supervisor-runbook.md: § Remote Control confirms a join by `/rc active` in the footer; the marker is now an `/rc` indicator, at the top of the conversation in fullscreen rendering and hidden on a narrow terminal (code.claude.com/docs/en/remote-control § Check connection status)
+- skills/dispatching-parallel-agents/SKILL.md: says `Explore` has no Bash; it has Bash and lacks only the editing tools (code.claude.com/docs/en/sub-agents)
+- skills/dispatching-parallel-agents/SKILL.md, skills/systematic-debugging/SKILL.md: the frontmatter field `tags` is not a skill field and is ignored; `metadata` holds custom data (code.claude.com/docs/en/skills § Frontmatter reference)
+- skills/worker-host/companions/pitfalls.md: says a headless session can never edit under `.claude/`; `auto` sends such a write to the classifier and `bypassPermissions` allows it (code.claude.com/docs/en/permission-modes § Protected paths)
+- skills/worker-host/companions/pitfalls.md: says the auto-mode setup dialog meets a fresh session; it appears at the end of a turn, after several blocked actions with no `autoMode.environment` entries (code.claude.com/docs/en/auto-mode-config § Turn off `/auto-mode-setup`)
+- scripts/worker-workspace.sh: dismisses that dialog through `autoModeEnvSetup.dismissed` in `~/.claude.json`, a key no page describes; the documented switch is `skillOverrides` with `"auto-mode-setup": "off"` (code.claude.com/docs/en/auto-mode-config § Turn off `/auto-mode-setup`)
+- scripts/ci/check-settings.sh: cites 1000000 as the settings reference's upper bound for `autoCompactWindow`; the reference gives only the 100000 minimum and caps the value at the model's window (code.claude.com/docs/en/settings-reference § `autoCompactWindow`)
+- scripts/ci/check-settings.sh: reads only the top-level `autoCompactWindow`; a per-model value under `modelSettings` in the same file takes precedence and passes unchecked (code.claude.com/docs/en/settings-reference § `modelSettings`)
+- scripts/install-dev.sh: registers the SessionStart brief for `compact|resume|clear|startup`; a forked session now reports `fork` instead of `resume` and gets no brief (code.claude.com/docs/en/changelog, 2.1.214)
+- .claude/settings.json: `model` pins one Opus version by full ID, overriding the default; the `opus` alias now resolves to a newer version (code.claude.com/docs/en/model-config § Model aliases)
+- skills/dogfooding/companions/preparation.md: step 8 pins the same older Opus version for the run session (code.claude.com/docs/en/model-config § Model aliases)
