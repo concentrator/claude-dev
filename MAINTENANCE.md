@@ -199,3 +199,7 @@ Audit this repository - the DEV toolset, which its installer copies into
 
 Findings of the weekly audit not yet taken into a plan, one line each:
 `- <path>: <finding> (<documentation source>)`.
+
+- MAINTENANCE.md: § This environment's monthly skill usage audit reads a log a `PostToolUse` hook writes; `/skill-doctor` flags the skills never invoked and what each costs in context (code.claude.com/docs/en/skills § Find unused skills)
+- skills/dev/companions/supervisor-runbook.md: § tmux recipes reads the runner's state by polling the pane for `esc to interrupt`; `claude agents --json` is the supported way, giving each live session's `status` and what it waits on (code.claude.com/docs/en/agent-view § Read session state from a script)
+- skills/worker-host/companions/pitfalls.md: answers "Not now" to a fullscreen dialog to keep the classic renderer; a recent install can start in fullscreen with no dialog, and `tui` set to `default` keeps the classic one (code.claude.com/docs/en/fullscreen § Fullscreen by default)
